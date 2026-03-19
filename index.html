@@ -1,740 +1,1120 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<title>Zuno — For Creators & Fans</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --purple:#6A0DAD;--purple2:#8B2FC9;--purple-light:#F3E8FF;
-  --pink:#FF3B6A;--pink-light:#FFE8EE;
-  --grad:linear-gradient(135deg,#6A0DAD,#FF3B6A);
-  --white:#F9F9F9;--charcoal:#1A1A1A;--grey:#9E9E9E;--grey-light:#E0E0E0;
-  --blue:#00B4D8;
-  --bg:#fff;--bg2:#F9F9F9;--bg3:#F3E8FF;
-  --border:#E0E0E0;--text:#1A1A1A;--text2:#9E9E9E;
-  --card-r:16px;--btn-r:8px;--input-r:6px;
+/* ── THEME TOKENS ── */
+:root {
+  --grad: linear-gradient(135deg, #7C3AED, #EC4899);
+  --grad-soft: linear-gradient(135deg, #7C3AED14, #EC489910);
+  --purple: #7C3AED; --pink: #EC4899; --purple-dim: #7C3AED35;
+  --green: #10B981; --amber: #F59E0B; --red: #EF4444; --blue: #38BDF8;
+  --card-r:14px; --btn-r:8px;
+  /* compat */
+  --purple-light:var(--grad-soft); --purple-mid:var(--purple-dim);
+  --charcoal:var(--text); --grey:var(--text2); --border-c:var(--border);
 }
-body{font-family:'Inter',sans-serif;background:#fff;color:var(--text);min-height:100vh;overflow-x:hidden;max-width:420px;margin:0 auto;position:relative}
+[data-theme="dark"] {
+  --bg:#0C0C0E; --bg2:#141416; --bg3:#1C1C1F; --bg4:#242428;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.12); --border3:rgba(255,255,255,0.2);
+  --text:#F2F0FF; --text2:#9896B0; --text3:#58566E; --text4:#38364E;
+  --sheet:#18181C;
+  --overlay:rgba(0,0,0,0.85); --sheet:#18181C;
+}
+[data-theme="light"] {
+  --bg:#F5F4FF; --bg2:#FFFFFF; --bg3:#EEEDF8; --bg4:#E2E0F0;
+  --border:rgba(0,0,0,0.06); --border2:rgba(0,0,0,0.1); --border3:rgba(0,0,0,0.18);
+  --text:#1A1828; --text2:#5C587A; --text3:#9896B0; --text4:#C2C0D4;
+  --sheet:#FFFFFF;
+  --overlay:rgba(0,0,0,0.5); --sheet:#FFFFFF;
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;max-width:430px;margin:0 auto;position:relative}
 
 /* SCREENS */
-.screen{display:none;flex-direction:column;min-height:100vh;animation:fadeIn 0.25s ease}
+.screen{display:none;flex-direction:column;min-height:100vh;animation:fi 0.22s ease}
 .screen.active{display:flex}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 
 /* TOPBAR */
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:80}
-.zuno-logo{font-family:'Poppins',sans-serif;font-weight:800;font-size:22px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.topbar-actions{display:flex;align-items:center;gap:10px}
-.wallet-pill{display:flex;align-items:center;gap:5px;background:var(--purple-light);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--purple);font-family:'Poppins',sans-serif}
-.notif-btn{width:34px;height:34px;border-radius:50%;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
-.avatar-btn{width:34px;height:34px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;font-family:'Poppins',sans-serif;cursor:pointer}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg);position:sticky;top:0;z-index:90;border-bottom:1px solid var(--border)}
+.zuno{font-family:'Outfit',sans-serif;font-weight:800;font-size:22px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.5px}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.icon-btn{width:34px;height:34px;border-radius:50%;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;flex-shrink:0}
+.search-bar{flex:1;margin:0 8px;background:var(--bg2);border:1px solid var(--border);border-radius:22px;padding:8px 14px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;color:var(--text);min-width:0}
+.search-bar::placeholder{color:var(--grey)}
+.wallet-pill{display:flex;align-items:center;gap:5px;background:var(--purple-light);border-radius:20px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--purple);font-family:'Outfit',sans-serif;white-space:nowrap}
 
 /* BOTTOM NAV */
-.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;border-top:1px solid var(--border);display:flex;padding:8px 0 16px;z-index:80}
-.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--grey)}
-.bnav-item.active{color:var(--purple)}
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--bg);border-top:1px solid var(--border);display:flex;padding:8px 0 14px;z-index:90}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--grey)}
+.bnav-item.active{color:var(--charcoal)}
 .bnav-icon{font-size:20px;line-height:1}
-.bnav-label{font-size:9px;font-weight:600;font-family:'Poppins',sans-serif;text-transform:uppercase;letter-spacing:0.4px}
+.bnav-label{font-size:9px;font-weight:600;font-family:'Outfit',sans-serif;text-transform:uppercase;letter-spacing:0.3px}
+.bnav-create{width:44px;height:44px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:20px;margin-top:-8px;box-shadow:0 4px 14px rgba(106,13,173,0.3)}
 
-/* SCROLL AREA */
-.scroll-area{flex:1;overflow-y:auto;padding-bottom:80px}
+/* SCROLL */
+.scroll{flex:1;overflow-y:auto;padding-bottom:72px}
+
+/* CHIPS */
+.chips{display:flex;gap:7px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;position:sticky;top:57px;background:var(--bg);z-index:80;border-bottom:1px solid var(--border)}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;font-family:'Outfit',sans-serif;cursor:pointer;white-space:nowrap;border:1.5px solid var(--border);background:var(--bg);color:var(--grey);transition:all 0.18s;flex-shrink:0}
+.chip.active{background:#1A1A1A;border-color:var(--text);color:#fff}
+
+/* SECTION HEADER */
+.section-hd{font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;padding:14px 16px 8px;display:flex;align-items:center;justify-content:space-between}
+.see-all{font-size:12px;color:var(--purple);cursor:pointer;font-weight:600}
+.divider{height:1px;background:var(--border);margin:2px 0}
 
 /* BUTTONS */
-.btn-primary{background:var(--grad);color:#fff;border:none;border-radius:var(--btn-r);padding:12px 22px;font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;transition:opacity 0.2s;width:100%}
-.btn-primary:hover{opacity:0.88}
-.btn-outline{background:#fff;color:var(--purple);border:1.5px solid var(--purple);border-radius:var(--btn-r);padding:11px 22px;font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;transition:all 0.2s;width:100%}
-.btn-outline:hover{background:var(--purple-light)}
+.btn-grad{background:var(--grad);color:#fff;border:none;border-radius:var(--btn-r);padding:12px 22px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:opacity 0.2s;width:100%}
+.btn-grad:hover{opacity:0.88}
+.btn-outline{background:var(--bg);color:var(--purple);border:1.5px solid var(--purple);border-radius:var(--btn-r);padding:11px 22px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;width:100%}
 .btn-sm{padding:7px 16px;font-size:12px;border-radius:20px;width:auto}
 
-/* CARDS */
-.card{background:#fff;border:1px solid var(--border);border-radius:var(--card-r);overflow:hidden}
-
 /* TAGS */
-.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;font-family:'Poppins',sans-serif}
-.tag-purple{background:var(--purple-light);color:var(--purple)}
-.tag-pink{background:var(--pink-light);color:var(--pink)}
-.tag-grey{background:var(--bg2);color:var(--grey);border:1px solid var(--border)}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;font-family:'Outfit',sans-serif}
+.tag-sub{background:var(--purple-light);color:var(--purple)}
+.tag-free{background:#F0FDF4;color:var(--green)}
+.tag-live{background:#FEE2E2;color:#DC2626}
 .tag-blue{background:#E0F7FC;color:var(--blue)}
 
-/* SECURITY OVERLAY */
-.sec-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-.sec-overlay.active{display:flex}
-.sec-modal{background:#fff;border-radius:20px;padding:28px 24px;text-align:center;border:3px solid #EF4444;max-width:320px;width:100%}
-.sec-icon{font-size:40px;margin-bottom:12px}
-.sec-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:18px;color:#EF4444;margin-bottom:8px}
-.sec-desc{font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:20px}
-
-/* ====== FEED SCREEN ====== */
-.feed-filters{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;scrollbar-width:none}
-.feed-filter{padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--grey);white-space:nowrap;transition:all 0.2s}
-.feed-filter.active{background:var(--purple);border-color:var(--purple);color:#fff}
-.creator-row{display:flex;gap:12px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
-.creator-bubble{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;flex-shrink:0}
-.creator-ring{width:56px;height:56px;border-radius:50%;padding:2.5px;background:var(--grad)}
-.creator-ring-inner{width:100%;height:100%;border-radius:50%;border:2.5px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;font-family:'Poppins',sans-serif}
-.creator-bubble-name{font-size:10px;font-weight:500;color:var(--text);text-align:center;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.post{margin:0 16px 14px;border-radius:var(--card-r);border:1px solid var(--border);overflow:hidden;background:#fff}
-.post-head{display:flex;align-items:center;gap:10px;padding:12px 14px}
-.post-ava{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.post-name{font-size:14px;font-weight:600;font-family:'Poppins',sans-serif}
-.post-time{font-size:11px;color:var(--grey)}
-.post-media{width:100%;height:180px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;overflow:hidden}
-.post-watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.post-watermark span{font-family:'Poppins',sans-serif;font-size:28px;font-weight:800;color:rgba(255,255,255,0.18);transform:rotate(-25deg);letter-spacing:3px;white-space:nowrap}
-.post-locked-overlay{position:absolute;inset:0;background:rgba(249,249,249,0.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;backdrop-filter:blur(6px)}
-.post-locked-overlay .lock-txt{font-size:13px;font-weight:600;font-family:'Poppins',sans-serif;color:var(--purple)}
-.post-body{padding:10px 14px}
-.post-text{font-size:14px;line-height:1.6;color:var(--text)}
-.post-actions{display:flex;gap:16px;padding:8px 14px 12px}
-.p-action{font-size:12px;color:var(--grey);display:flex;align-items:center;gap:4px;cursor:pointer}
-.sub-banner{margin:0 16px 14px;border-radius:var(--card-r);background:linear-gradient(135deg,#6A0DAD15,#FF3B6A10);border:1.5px solid var(--purple-light);padding:16px}
-.sub-banner-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;margin-bottom:4px}
-.sub-banner-sub{font-size:12px;color:var(--grey);margin-bottom:12px}
-
-/* ====== PROFILE SCREEN ====== */
-.profile-banner{height:130px;position:relative}
-.profile-banner-back{position:absolute;top:12px;left:14px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;color:#fff}
-.profile-ava{width:74px;height:74px;border-radius:50%;border:4px solid #fff;position:absolute;bottom:-32px;left:20px;font-size:30px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.profile-info-row{padding:40px 18px 14px;display:flex;align-items:flex-start;justify-content:space-between}
-.profile-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:20px}
-.profile-handle{font-size:13px;color:var(--grey);margin:2px 0 6px}
-.profile-bio{font-size:13px;color:var(--text2);line-height:1.5;max-width:200px}
-.profile-stats{display:flex;gap:0;padding:0 18px 16px;border-bottom:1px solid var(--border)}
-.p-stat{flex:1;text-align:center}
-.p-stat-num{font-family:'Poppins',sans-serif;font-weight:700;font-size:18px;color:var(--purple)}
-.p-stat-lbl{font-size:10px;color:var(--grey);margin-top:2px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px}
-
-/* INTERACTION OPTIONS */
-.interact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 18px}
-.interact-card{border-radius:14px;padding:16px 14px;cursor:pointer;transition:all 0.2s;border:1.5px solid var(--border);display:flex;flex-direction:column;gap:6px}
-.interact-card:hover{transform:translateY(-2px)}
-.interact-card.ai{background:var(--purple-light);border-color:#D4B8F0}
-.interact-card.live-call{background:linear-gradient(135deg,#6A0DAD,#FF3B6A);color:#fff;border:none}
-.interact-card.ai .ic-icon{font-size:24px}
-.interact-card.live-call .ic-icon{font-size:24px}
-.ic-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:14px}
-.ic-sub{font-size:11px;opacity:0.75;line-height:1.4}
-.ic-rate{font-size:12px;font-weight:700;font-family:'Poppins',sans-serif}
-.interact-card.ai .ic-rate{color:var(--purple)}
-.interact-card.live-call .ic-rate{color:#fff}
-
-/* TIER CARDS */
-.tiers{display:flex;flex-direction:column;gap:10px;padding:0 18px 16px}
-.tier-card{border-radius:14px;padding:16px;border:1.5px solid var(--border);cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:space-between}
-.tier-card.basic.active{border-color:var(--grey);background:var(--bg2)}
-.tier-card.premium.active{border-color:var(--purple);background:var(--purple-light)}
-.tier-card.vip{background:var(--grad);border:none;color:#fff}
-.tier-left{}
-.tier-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:15px}
-.tier-perks{font-size:12px;margin-top:3px;opacity:0.7}
-.tier-price{font-family:'Poppins',sans-serif;font-weight:800;font-size:20px}
-.tier-period{font-size:10px;font-weight:500;opacity:0.7}
-
-/* ====== CALL SCREEN ====== */
-.call-screen{background:linear-gradient(180deg,#3A0070 0%,#1A0040 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 24px 30px;position:relative}
-.call-ava-lg{width:110px;height:110px;border-radius:50%;border:4px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:50px;margin-bottom:16px;background:rgba(255,255,255,0.1)}
-.call-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:22px;color:#fff;margin-bottom:4px}
-.call-status{font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:30px}
-.call-timer-badge{background:rgba(255,59,106,0.25);border:1px solid rgba(255,59,106,0.4);border-radius:20px;padding:8px 20px;display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.call-timer-dot{width:8px;height:8px;border-radius:50%;background:#FF3B6A;animation:blink 1s infinite}
+/* ========== TRENDING TILES ========== */
+.trending-row{display:flex;gap:10px;padding:0 16px 14px;overflow-x:auto;scrollbar-width:none}
+.trending-row::-webkit-scrollbar{display:none}
+.trend-tile{flex-shrink:0;width:158px;border-radius:var(--card-r);overflow:hidden;cursor:pointer;border:1px solid var(--border);background:var(--bg);transition:transform 0.2s}
+.trend-tile:hover{transform:translateY(-2px)}
+.trend-thumb{width:158px;height:96px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;overflow:hidden}
+.trend-rank{position:absolute;top:7px;left:8px;background:rgba(0,0,0,0.6);color:#fff;font-size:10px;font-weight:700;font-family:'Outfit',sans-serif;border-radius:5px;padding:2px 7px}
+.trend-live-badge{position:absolute;top:7px;right:8px;background:#EF4444;color:#fff;font-size:9px;font-weight:700;font-family:'Outfit',sans-serif;border-radius:5px;padding:2px 7px;display:flex;align-items:center;gap:3px}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--bg);animation:blink 1s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
-.call-timer-text{font-family:'Poppins',sans-serif;font-size:24px;font-weight:700;color:#fff}
-.call-balance-bar{background:rgba(255,255,255,0.08);border-radius:12px;padding:12px 16px;margin-bottom:30px;width:100%;text-align:center}
-.call-balance-label{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px}
-.call-balance-val{font-family:'Poppins',sans-serif;font-size:20px;font-weight:700;color:#fff}
-.call-controls{display:flex;gap:20px;margin-top:auto}
-.call-ctrl{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border:none;transition:opacity 0.2s}
-.call-ctrl:hover{opacity:0.8}
-.call-end{background:#EF4444;color:#fff;font-size:18px;cursor:pointer}
+.trend-body{padding:8px 10px 10px}
+.trend-title{font-family:'Outfit',sans-serif;font-weight:600;font-size:12px;line-height:1.3;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.trend-meta{font-size:10px;color:var(--grey);display:flex;align-items:center;justify-content:space-between}
+.trend-views{color:var(--pink);font-weight:700;font-family:'Outfit',sans-serif;font-size:11px}
 
-/* ====== AI CHAT SCREEN ====== */
-.chat-topbar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);background:#fff;sticky:top;position:sticky;top:0;z-index:50}
-.chat-back{width:32px;height:32px;border-radius:50%;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px}
+/* ========== FEED CARDS (YouTube-style) ========== */
+.feed-item{display:flex;gap:10px;padding:10px 16px;cursor:pointer;transition:background 0.15s}
+.feed-item:hover{background:var(--bg2)!important;}
+.feed-item:hover{background:var(--bg2)}
+.feed-thumb{flex-shrink:0;width:148px;height:88px;border-radius:10px;overflow:hidden;position:relative;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:32px}
+.thumb-duration{position:absolute;bottom:5px;right:5px;background:rgba(0,0,0,0.72);color:#fff;font-size:10px;font-weight:600;font-family:'Outfit',sans-serif;border-radius:4px;padding:1px 5px}
+.thumb-sub{position:absolute;top:5px;left:5px;background:var(--grad);color:#fff;font-size:9px;font-weight:700;font-family:'Outfit',sans-serif;border-radius:4px;padding:2px 6px}
+.wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.wm span{font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;color:rgba(255,255,255,0.15);transform:rotate(-20deg);letter-spacing:2px}
+.feed-info{flex:1;min-width:0}
+.feed-creator-row{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.feed-ava-sm{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.feed-creator-name{font-size:11px;color:var(--grey);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-title{font-family:'Outfit',sans-serif;font-weight:600;font-size:13px;line-height:1.35;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.feed-stats{font-size:11px;color:var(--grey);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+
+/* ========== CREATOR BUBBLES ========== */
+.bubbles-row{display:flex;gap:12px;padding:0 16px 14px;overflow-x:auto;scrollbar-width:none}
+.bubbles-row::-webkit-scrollbar{display:none}
+.bubble-item{display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;cursor:pointer;width:62px}
+.bubble-ring{width:54px;height:54px;border-radius:50%;padding:2px;background:var(--grad)}
+.bubble-inner{width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:20px}
+.bubble-name{font-size:10px;font-weight:500;text-align:center;line-height:1.2;color:var(--text)}
+.bubble-price{font-size:9px;color:var(--purple);font-weight:600}
+
+/* ========== CONTENT VIEWER ========== */
+.viewer-video{width:100%;height:220px;background:#111;display:flex;align-items:center;justify-content:center;font-size:72px;position:relative}
+.viewer-back{position:absolute;top:12px;left:12px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;cursor:pointer}
+.viewer-body{background:var(--bg);flex:1;padding:14px 16px 80px}
+.viewer-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;line-height:1.35;margin-bottom:10px}
+.viewer-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.viewer-creator{display:flex;align-items:center;gap:10px}
+.viewer-ava{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.viewer-cname{font-family:'Outfit',sans-serif;font-weight:700;font-size:13px}
+.viewer-csub{font-size:11px;color:var(--grey)}
+.viewer-actions{display:flex;gap:0;margin-bottom:16px}
+.v-action{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:8px 0}
+.v-action-icon{font-size:20px}
+.v-action-lbl{font-size:10px;color:var(--grey);font-weight:500}
+.locked-gate{background:linear-gradient(135deg,#F3E8FF,#FFE8EE);border:1.5px solid var(--purple-mid);border-radius:var(--card-r);padding:20px;text-align:center;margin-bottom:16px}
+.locked-gate-icon{font-size:32px;margin-bottom:8px}
+.locked-gate-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;margin-bottom:4px}
+.locked-gate-sub{font-size:12px;color:var(--grey);margin-bottom:14px;line-height:1.5}
+.interact-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.int-card{border-radius:12px;padding:12px;cursor:pointer;border:1.5px solid var(--border);text-align:center;transition:all 0.2s}
+.int-card:hover{transform:translateY(-1px)}
+.int-card.ai-c{background:var(--purple-light);border-color:#D4B8F0}
+.int-card.call-c{background:var(--grad);border:none;color:#fff}
+.int-card-icon{font-size:20px;margin-bottom:4px}
+.int-card-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:12px}
+.int-card-rate{font-size:10px;margin-top:2px;font-weight:600}
+.int-card.ai-c .int-card-rate{color:var(--purple)}
+.int-card.call-c .int-card-rate{color:rgba(255,255,255,0.8)}
+
+/* ========== CREATOR PROFILE ========== */
+.prof-banner{height:130px;position:relative}
+.prof-back{position:absolute;top:12px;left:14px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;color:#fff}
+.prof-ava{width:72px;height:72px;border-radius:50%;border:4px solid #fff;position:absolute;bottom:-30px;left:18px;font-size:28px;display:flex;align-items:center;justify-content:center}
+.prof-info{padding:38px 18px 14px;display:flex;align-items:flex-start;justify-content:space-between}
+.prof-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:20px}
+.prof-handle{font-size:13px;color:var(--grey);margin:2px 0 6px}
+.prof-bio{font-size:13px;color:#555;line-height:1.5;max-width:200px}
+.prof-stats{display:flex;padding:0 18px 16px;border-bottom:1px solid var(--border)}
+.p-stat{flex:1;text-align:center}
+.p-stat-num{font-family:'Outfit',sans-serif;font-weight:700;font-size:18px;color:var(--purple)}
+.p-stat-lbl{font-size:10px;color:var(--grey);margin-top:2px;text-transform:uppercase;letter-spacing:0.3px}
+.interact-full{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 18px}
+.big-int{border-radius:var(--card-r);padding:16px 14px;cursor:pointer;transition:all 0.2s;border:1.5px solid var(--border)}
+.big-int:hover{transform:translateY(-2px)}
+.big-int.ai{background:var(--purple-light);border-color:#D4B8F0}
+.big-int.call{background:var(--grad);border:none;color:#fff}
+.big-int-icon{font-size:24px;margin-bottom:6px}
+.big-int-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:14px}
+.big-int-sub{font-size:11px;opacity:0.7;line-height:1.4;margin-top:3px}
+.big-int-rate{font-size:12px;font-weight:700;font-family:'Outfit',sans-serif;margin-top:6px}
+.big-int.ai .big-int-rate{color:var(--purple)}
+.big-int.call .big-int-rate{color:#fff}
+.tier-cards{display:flex;flex-direction:column;gap:8px;padding:0 18px 16px}
+.tier-card{border-radius:var(--card-r);padding:14px 16px;border:1.5px solid var(--border);cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:space-between}
+.tier-card.basic-t{background:var(--bg2)}
+.tier-card.prem-t{border-color:var(--purple);background:var(--purple-light)}
+.tier-card.vip-t{background:var(--grad);border:none;color:#fff}
+.tier-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:14px}
+.tier-perks{font-size:11px;color:var(--grey);margin-top:2px}
+.tier-card.vip-t .tier-perks{color:rgba(255,255,255,0.7)}
+.tier-price{font-family:'Outfit',sans-serif;font-weight:800;font-size:20px;color:var(--purple)}
+.tier-card.vip-t .tier-price{color:#fff}
+.tier-period{font-size:10px;color:var(--grey);text-align:right}
+.tier-card.vip-t .tier-period{color:rgba(255,255,255,0.6)}
+
+/* ========== AI CHAT ========== */
+.chat-hd{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:50}
+.chat-back-btn{width:32px;height:32px;border-radius:50%;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;flex-shrink:0}
 .chat-ava{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.chat-hd-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:14px}
+.chat-hd-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:14px}
 .chat-hd-sub{font-size:11px;color:var(--blue);display:flex;align-items:center;gap:3px}
-.chat-credits-bar{display:flex;align-items:center;justify-content:space-between;padding:7px 16px;background:var(--purple-light);border-bottom:1px solid #D4B8F0;font-size:12px}
-.chat-credits-left{color:var(--purple);font-weight:600;font-family:'Poppins',sans-serif}
-.chat-credits-rate{color:var(--grey);font-size:11px}
+.credits-bar{display:flex;align-items:center;justify-content:space-between;padding:7px 16px;background:var(--purple-light);border-bottom:1px solid #D4B8F0}
+.credits-left{color:var(--purple);font-weight:600;font-family:'Outfit',sans-serif;font-size:12px}
+.credits-rate{color:var(--grey);font-size:11px}
 .chat-msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .bubble{max-width:78%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.5}
-.bubble.ai{background:var(--bg2);border:1px solid var(--border);border-radius:4px 14px 14px 14px;align-self:flex-start}
-.bubble.user{background:var(--grad);color:#fff;border-radius:14px 14px 4px 14px;align-self:flex-end}
-.bubble-name{font-size:10px;font-weight:700;font-family:'Poppins',sans-serif;color:var(--purple);margin-bottom:3px}
-.auto-reply-bubble{background:#FFF3CD;border:1px solid #FBBF24;border-radius:4px 14px 14px 14px;padding:10px 14px;font-size:13px;color:#92400E;align-self:flex-start;max-width:78%}
-.auto-reply-label{font-size:10px;font-weight:700;color:#B45309;margin-bottom:3px;font-family:'Poppins',sans-serif}
-.typing-row{display:flex;gap:4px;align-items:center;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:4px 14px 14px 14px;width:fit-content}
-.tdot{width:6px;height:6px;border-radius:50%;background:var(--grey);animation:tdot 1.2s infinite}
+.bubble.ai-b{background:var(--bg3);border:1px solid var(--border2);border-radius:4px 14px 14px 14px;align-self:flex-start}
+.bubble.user-b{background:var(--grad);color:#fff;border-radius:14px 14px 4px 14px;align-self:flex-end}
+.bubble-sender{font-size:10px;font-weight:700;font-family:'Outfit',sans-serif;color:var(--purple);margin-bottom:3px}
+.auto-reply{background:#FFF8E1;border:1px solid #FBC02D;border-radius:4px 14px 14px 14px;padding:10px 14px;font-size:13px;color:#795548;align-self:flex-start;max-width:78%}
+.auto-reply-lbl{font-size:10px;font-weight:700;color:#F57F17;margin-bottom:3px;font-family:'Outfit',sans-serif}
+.typing{display:flex;gap:4px;align-items:center;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:4px 14px 14px 14px;width:fit-content}
+.tdot{width:6px;height:6px;border-radius:50%;background:var(--grey);animation:td 1.2s infinite}
 .tdot:nth-child(2){animation-delay:.2s}.tdot:nth-child(3){animation-delay:.4s}
-@keyframes tdot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
-.chat-input-row{padding:10px 14px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;background:#fff}
-.chat-input{flex:1;border:1.5px solid var(--border);border-radius:22px;padding:9px 15px;font-size:14px;font-family:'Inter',sans-serif;outline:none;background:#fff;transition:border 0.2s}
-.chat-input:focus{border-color:var(--purple)}
-.chat-send{width:38px;height:38px;border-radius:50%;background:var(--grad);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-shrink:0;transition:opacity 0.2s}
-.chat-send:hover{opacity:0.85}
+@keyframes td{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.chat-input-row{padding:10px 14px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;background:var(--bg)}
+.chat-inp{flex:1;border:1.5px solid var(--border);border-radius:22px;padding:9px 15px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;background:var(--bg);transition:border 0.2s}
+.chat-inp:focus{border-color:var(--purple)}
+.chat-inp::placeholder{color:var(--grey)}
+.send-btn{width:38px;height:38px;border-radius:50%;background:var(--grad);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-shrink:0}
 
-/* ====== CREATOR DASHBOARD ====== */
-.dash-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
-.metric-card{background:var(--bg2);border-radius:12px;padding:14px;border:1px solid var(--border)}
-.metric-val{font-family:'Poppins',sans-serif;font-weight:800;font-size:22px;color:var(--purple)}
-.metric-lbl{font-size:11px;color:var(--grey);margin-top:2px;font-weight:500}
-.metric-delta{font-size:11px;color:#22C55E;font-weight:600;margin-top:4px}
+/* ========== CALL SCREEN ========== */
+.call-wrap{background:linear-gradient(180deg,#3A0070 0%,#1A0040 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 24px 30px;position:relative}
+.call-ava-lg{width:110px;height:110px;border-radius:50%;border:4px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:50px;margin-bottom:16px;background:rgba(255,255,255,0.1)}
+.call-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:22px;color:#fff;margin-bottom:4px}
+.call-status{font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:28px}
+.call-timer-badge{background:rgba(255,59,106,0.25);border:1px solid rgba(255,59,106,0.4);border-radius:20px;padding:8px 22px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.call-tdot{width:8px;height:8px;border-radius:50%;background:#FF3B6A;animation:blink 1s infinite}
+.call-timer-text{font-family:'Outfit',sans-serif;font-size:26px;font-weight:700;color:#fff}
+.call-balance{background:rgba(255,255,255,0.08);border-radius:12px;padding:12px 16px;margin-bottom:auto;width:100%;text-align:center;margin-top:10px}
+.call-bal-lbl{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px}
+.call-bal-val{font-family:'Outfit',sans-serif;font-size:22px;font-weight:700;color:#fff}
+.call-controls{display:flex;gap:20px;padding-bottom:20px;margin-top:30px}
+.call-ctrl{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border:none;background:rgba(255,255,255,0.12);color:#fff;transition:opacity 0.2s}
+.call-end{background:#EF4444}
+
+/* ========== INVOICE MODAL ========== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.modal-overlay.active{display:flex}
+.modal-sheet{background:var(--bg);border-radius:24px 24px 0 0;padding:24px 20px 36px;width:100%;max-width:430px;animation:slideUp 0.3s ease}
+@keyframes slideUp{from{transform:translateY(60px)}to{transform:translateY(0)}}
+.modal-handle{width:36px;height:4px;background:var(--border);border-radius:4px;margin:0 auto 20px}
+.modal-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:18px;text-align:center;margin-bottom:16px}
+.inv-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px}
+.inv-row:last-child{border-bottom:none;font-weight:700;font-family:'Outfit',sans-serif;color:var(--purple)}
+.inv-row.total{padding-top:12px;margin-top:4px}
+
+/* ========== SECURITY OVERLAY ========== */
+.sec-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.sec-overlay.active{display:flex}
+.sec-modal{background:var(--bg);border-radius:20px;padding:28px 24px;text-align:center;border:3px solid #EF4444;max-width:320px;width:100%}
+
+/* ========== TIER MODAL ========== */
+.tier-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.tier-modal-overlay.active{display:flex}
+
+/* ========== CREATOR DASHBOARD ========== */
 .earn-card{margin:0 16px 14px;background:var(--grad);border-radius:var(--card-r);padding:20px;color:#fff}
-.earn-label{font-size:12px;opacity:0.7;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px;font-family:'Poppins',sans-serif}
-.earn-amount{font-family:'Poppins',sans-serif;font-weight:800;font-size:32px;letter-spacing:-1px}
+.earn-lbl{font-size:11px;opacity:0.7;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px;font-family:'Outfit',sans-serif}
+.earn-amt{font-family:'Outfit',sans-serif;font-weight:800;font-size:32px;letter-spacing:-1px}
 .earn-sub{font-size:12px;opacity:0.7;margin-top:2px}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 14px}
+.metric-card{background:var(--bg2);border-radius:12px;padding:14px;border:1px solid var(--border)}
+.metric-val{font-family:'Outfit',sans-serif;font-weight:800;font-size:22px;color:var(--purple)}
+.metric-lbl{font-size:11px;color:var(--grey);margin-top:2px}
+.metric-delta{font-size:11px;color:#22C55E;font-weight:600;margin-top:4px}
 .action-list{padding:0 16px 16px;display:flex;flex-direction:column;gap:8px}
-.action-item{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#fff;border-radius:12px;border:1px solid var(--border);cursor:pointer;transition:background 0.2s}
+.action-item{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;background:var(--bg);border-radius:12px;border:1px solid var(--border);cursor:pointer;transition:background 0.2s}
 .action-item:hover{background:var(--bg2)}
 .action-left{display:flex;align-items:center;gap:12px}
 .action-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.action-title{font-family:'Poppins',sans-serif;font-weight:600;font-size:14px}
+.action-title{font-family:'Outfit',sans-serif;font-weight:600;font-size:14px}
 .action-sub{font-size:11px;color:var(--grey);margin-top:2px}
 
-/* INVOICE MODAL */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
-.modal-overlay.active{display:flex}
-.modal-sheet{background:#fff;border-radius:24px 24px 0 0;padding:24px 20px 36px;width:100%;max-width:420px;animation:slideUp 0.3s ease}
-@keyframes slideUp{from{transform:translateY(60px)}to{transform:translateY(0)}}
-.modal-handle{width:36px;height:4px;background:var(--border);border-radius:4px;margin:0 auto 20px}
-.modal-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:18px;margin-bottom:16px;text-align:center}
-.invoice-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
-.invoice-row:last-child{border-bottom:none;font-weight:700;font-family:'Poppins',sans-serif;color:var(--purple)}
+/* ========== BOOKING ========== */
+.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px 16px}
+.slot{border:1.5px solid var(--border);border-radius:10px;padding:10px 4px;text-align:center;cursor:pointer;font-size:12px;font-weight:600;font-family:'Outfit',sans-serif;color:var(--grey);transition:all 0.2s}
+.slot:hover:not(.booked){background:var(--purple);border-color:var(--purple);color:#fff}
+.slot.selected{background:var(--purple);border-color:var(--purple);color:#fff}
+.slot.booked{background:var(--bg2);color:var(--border);cursor:not-allowed;text-decoration:line-through}
 
-/* CALL BOOKING */
-.booking-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px 16px}
-.time-slot{border:1.5px solid var(--border);border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;font-size:12px;font-weight:600;font-family:'Poppins',sans-serif;color:var(--text2);transition:all 0.2s}
-.time-slot:hover,.time-slot.selected{background:var(--purple);border-color:var(--purple);color:#fff}
-.time-slot.booked{background:var(--bg2);color:var(--grey);cursor:not-allowed;text-decoration:line-through}
+/* ========== FORM ========== */
+.form-group{margin-bottom:16px}
+.form-label{font-size:11px;font-weight:600;font-family:'Outfit',sans-serif;color:var(--grey);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px}
+.form-input{width:100%;border:1.5px solid var(--border);border-radius:var(--btn-r);padding:10px 13px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;background:var(--bg);transition:border 0.2s;color:var(--text)}
+.form-input:focus{border-color:var(--purple)}
+.form-input::placeholder{color:var(--grey)}
+textarea.form-input{resize:none;min-height:80px;line-height:1.5}
 
-/* SECTION HEADERS */
-.section-hd{font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;padding:12px 18px 8px;color:var(--text)}
-.section-hd-row{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 8px}
-.see-all{font-size:12px;color:var(--purple);font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif}
+/* E2E NOTICE */
+.e2e-notice{font-size:11px;color:var(--grey);display:flex;align-items:center;gap:5px;justify-content:center;padding:10px 0;border-top:1px solid var(--border)}
+
+/* MY PROFILE */
+.my-avatar{width:64px;height:64px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:22px}
 </style>
 </head>
 <body>
 
-<!-- ===== SECURITY OVERLAY ===== -->
+<!-- ========== SECURITY OVERLAY ========== -->
 <div class="sec-overlay" id="sec-overlay">
   <div class="sec-modal">
-    <div class="sec-icon">🚨</div>
-    <div class="sec-title">Screenshot Detected</div>
-    <div class="sec-desc">This content is protected. Screenshots are not allowed on Zuno. Your account has been flagged. Repeated violations may result in a ban.</div>
-    <button class="btn-primary" onclick="closeSec()">I Understand</button>
+    <div style="font-size:40px;margin-bottom:12px">🚨</div>
+    <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:18px;color:#EF4444;margin-bottom:8px">Screenshot Detected</div>
+    <div style="font-size:13px;color:var(--grey);line-height:1.5;margin-bottom:20px">This content is protected. Screenshots are not allowed on Zuno. Your account has been flagged. Repeated violations may result in a ban.</div>
+    <button class="btn-grad" onclick="document.getElementById('sec-overlay').classList.remove('active')">I Understand</button>
   </div>
 </div>
 
-<!-- ===== INVOICE MODAL ===== -->
+<!-- ========== INVOICE MODAL ========== -->
 <div class="modal-overlay" id="invoice-modal">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">Call Summary ✓</div>
-    <div class="invoice-row"><span>Creator</span><span id="inv-creator">Aryan Kapoor</span></div>
-    <div class="invoice-row"><span>Duration</span><span id="inv-duration">4m 12s</span></div>
-    <div class="invoice-row"><span>Rate</span><span id="inv-rate">₹25/min</span></div>
-    <div class="invoice-row"><span>Call cost</span><span id="inv-cost">₹105</span></div>
-    <div class="invoice-row"><span>Platform fee (15%)</span><span id="inv-fee">₹15.75</span></div>
-    <div class="invoice-row"><span style="color:var(--purple)">Total charged</span><span style="color:var(--purple)" id="inv-total">₹120.75</span></div>
-    <button class="btn-primary" style="margin-top:20px" onclick="closeInvoice()">Done</button>
+    <div class="inv-row"><span>Creator</span><span id="inv-creator"></span></div>
+    <div class="inv-row"><span>Duration</span><span id="inv-dur"></span></div>
+    <div class="inv-row"><span>Rate</span><span id="inv-rate"></span></div>
+    <div class="inv-row"><span>Call cost</span><span id="inv-cost"></span></div>
+    <div class="inv-row"><span>Platform fee (15%)</span><span id="inv-fee"></span></div>
+    <div class="inv-row total"><span>Total charged</span><span id="inv-total"></span></div>
+    <button class="btn-grad" style="margin-top:20px" onclick="closeInvoice()">Done</button>
   </div>
 </div>
 
-<!-- ===== TIER MODAL ===== -->
-<div class="modal-overlay" id="tier-modal">
+<!-- ========== TIER MODAL ========== -->
+<div class="tier-modal-overlay" id="tier-modal">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title" id="tier-modal-title">Subscribe</div>
-    <div class="tiers" id="tier-modal-tiers"></div>
-    <div style="padding:0 18px"><button class="btn-primary" onclick="closeTierModal()">Subscribe Now</button></div>
+    <div id="tier-modal-body" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px"></div>
+    <button class="btn-grad" onclick="confirmSubscribe()">Subscribe Now</button>
+    <button style="width:100%;padding:12px;border:none;background:none;color:var(--grey);font-size:13px;cursor:pointer;margin-top:8px;font-family:'DM Sans',sans-serif" onclick="document.getElementById('tier-modal').classList.remove('active')">Cancel</button>
   </div>
 </div>
 
-<!-- ===== FEED SCREEN ===== -->
-<div id="s-feed" class="screen active">
+<!-- ======================================================== -->
+<!-- SCREEN: HOME -->
+<!-- ======================================================== -->
+<div id="s-home" class="screen active">
   <div class="topbar">
-    <span class="zuno-logo">zuno</span>
-    <div class="topbar-actions">
-      <div class="wallet-pill">🪙 240</div>
-      <div class="notif-btn">🔔</div>
-      <div class="avatar-btn" onclick="showScreen('s-dash')">SV</div>
+    <span class="zuno">zuno</span>
+    <button id="theme-btn" onclick="toggleTheme()" style="background:none;border:none;font-size:18px;cursor:pointer;padding:4px;line-height:1;flex-shrink:0" title="Toggle theme">🌙</button>
+    <input class="search-bar" placeholder="Search creators, topics..."/>
+    <div class="topbar-right">
+      <div class="icon-btn">🔔</div>
+      <div class="icon-btn" onclick="showScreen('s-me')" style="background:var(--grad);border:none;color:#fff;font-family:'Outfit',sans-serif;font-weight:700;font-size:11px">SV</div>
     </div>
   </div>
-  <div class="scroll-area">
-    <div class="section-hd-row"><span class="section-hd" style="padding:0">Following</span><span class="see-all">See all</span></div>
-    <div class="creator-row" id="creator-bubbles"></div>
-    <div class="feed-filters">
-      <button class="feed-filter active">All</button>
-      <button class="feed-filter">Fitness</button>
-      <button class="feed-filter">Finance</button>
-      <button class="feed-filter">Music</button>
-      <button class="feed-filter">Comedy</button>
-      <button class="feed-filter">Tech</button>
+  <div class="chips" id="home-chips">
+    <div class="chip active" onclick="filterChip(this,'All')">All</div>
+    <div class="chip" onclick="filterChip(this,'Finance')">Finance</div>
+    <div class="chip" onclick="filterChip(this,'Fitness')">Fitness</div>
+    <div class="chip" onclick="filterChip(this,'Comedy')">Comedy</div>
+    <div class="chip" onclick="filterChip(this,'Tech')">Tech</div>
+    <div class="chip" onclick="filterChip(this,'Music')">Music</div>
+    <div class="chip" onclick="filterChip(this,'Lifestyle')">Lifestyle</div>
+  </div>
+  <div class="scroll">
+    <div class="section-hd">🔥 Trending This Week <span class="see-all">See all</span></div>
+    <div class="trending-row" id="trending-row"></div>
+    <div class="divider"></div>
+    <div style="margin:10px 16px 14px;background:var(--bg2);border-radius:var(--card-r);padding:14px;border:1px solid var(--border2)">
+      <div style="font-size:11px;font-weight:600;font-family:'Outfit',sans-serif;color:var(--grey);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:10px">Creators you might like</div>
+      <div class="bubbles-row" id="suggest-bubbles"></div>
     </div>
-    <div id="feed-posts"></div>
+    <div class="section-hd" style="padding-top:12px">Latest Posts</div>
+    <div id="main-feed"></div>
   </div>
   <div class="bnav">
-    <div class="bnav-item active"><div class="bnav-icon">🏠</div><div class="bnav-label">Feed</div></div>
-    <div class="bnav-item" onclick="showScreen('s-discover')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
-    <div class="bnav-item" onclick="showScreen('s-dash')"><div class="bnav-icon">✦</div><div class="bnav-label">Create</div></div>
-    <div class="bnav-item"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
+    <div class="bnav-item active"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
+    <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
+    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
+    <div class="bnav-item" onclick="showScreen('s-me')"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
   </div>
 </div>
 
-<!-- ===== DISCOVER SCREEN ===== -->
-<div id="s-discover" class="screen">
-  <div class="topbar">
-    <span class="zuno-logo">zuno</span>
-    <div class="topbar-actions">
-      <div class="wallet-pill">🪙 240</div>
-      <div class="avatar-btn">SV</div>
-    </div>
+<!-- ======================================================== -->
+<!-- SCREEN: CONTENT VIEWER -->
+<!-- ======================================================== -->
+<div id="s-viewer" class="screen">
+  <div id="viewer-video-area"></div>
+  <div class="viewer-body" id="viewer-body"></div>
+  <div class="bnav">
+    <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
+    <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
+    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
+    <div class="bnav-item" onclick="showScreen('s-me')"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
   </div>
-  <div class="scroll-area">
-    <div class="section-hd">Discover Creators</div>
-    <div style="padding:0 16px 80px" id="discover-grid"></div>
+</div>
+
+<!-- ======================================================== -->
+<!-- SCREEN: CREATOR PROFILE -->
+<!-- ======================================================== -->
+<div id="s-creator-profile" class="screen">
+  <div class="scroll" id="creator-profile-body" style="padding-bottom:72px"></div>
+  <div class="bnav">
+    <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
+    <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
+    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
+    <div class="bnav-item" onclick="showScreen('s-me')"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
+  </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- SCREEN: EXPLORE -->
+<!-- ======================================================== -->
+<div id="s-explore" class="screen">
+  <div class="topbar">
+    <span class="zuno">zuno</span>
+    <input class="search-bar" placeholder="Search creators, topics..."/>
+  </div>
+  <div class="scroll">
+    <div class="section-hd">Browse Categories</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 16px" id="cat-grid"></div>
+    <div class="section-hd">Top Creators <span class="see-all">See all</span></div>
+    <div id="explore-list"></div>
   </div>
   <div class="bnav">
-    <div class="bnav-item" onclick="showScreen('s-feed')"><div class="bnav-icon">🏠</div><div class="bnav-label">Feed</div></div>
+    <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
     <div class="bnav-item active"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
-    <div class="bnav-item" onclick="showScreen('s-dash')"><div class="bnav-icon">✦</div><div class="bnav-label">Create</div></div>
-    <div class="bnav-item"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
+    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
+    <div class="bnav-item" onclick="showScreen('s-me')"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
   </div>
 </div>
 
-<!-- ===== CREATOR PROFILE SCREEN ===== -->
-<div id="s-profile" class="screen">
-  <div class="scroll-area" id="profile-body"></div>
-  <div class="bnav">
-    <div class="bnav-item" onclick="showScreen('s-feed')"><div class="bnav-icon">🏠</div><div class="bnav-label">Feed</div></div>
-    <div class="bnav-item" onclick="showScreen('s-discover')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
-    <div class="bnav-item" onclick="showScreen('s-dash')"><div class="bnav-icon">✦</div><div class="bnav-label">Create</div></div>
-    <div class="bnav-item"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
-  </div>
-</div>
-
-<!-- ===== CALL SCREEN ===== -->
-<div id="s-call" class="screen">
-  <div class="call-screen" id="call-body"></div>
-</div>
-
-<!-- ===== AI CHAT SCREEN ===== -->
+<!-- ======================================================== -->
+<!-- SCREEN: AI CHAT -->
+<!-- ======================================================== -->
 <div id="s-chat" class="screen" style="height:100vh">
-  <div class="chat-topbar" id="chat-topbar"></div>
-  <div class="chat-credits-bar">
-    <span class="chat-credits-left">🪙 <span id="chat-cred">240</span> credits</span>
-    <span class="chat-credits-rate" id="chat-rate-label">2 credits/msg</span>
+  <div class="chat-hd" id="chat-hd"></div>
+  <div class="credits-bar">
+    <span class="credits-left">🪙 <span id="chat-cred-display">240</span> credits</span>
+    <span class="credits-rate" id="chat-rate-lbl">2 credits/msg</span>
   </div>
   <div class="chat-msgs" id="chat-msgs"></div>
   <div class="chat-input-row">
-    <input class="chat-input" id="chat-input" placeholder="Message the AI persona..." onkeydown="if(event.key==='Enter')sendMsg()"/>
-    <button class="chat-send" onclick="sendMsg()">➤</button>
+    <input class="chat-inp" id="chat-inp" placeholder="Message the AI persona..." onkeydown="if(event.key==='Enter')sendChatMsg()"/>
+    <button class="send-btn" onclick="sendChatMsg()">➤</button>
   </div>
 </div>
 
-<!-- ===== CREATOR DASHBOARD ===== -->
-<div id="s-dash" class="screen">
-  <div class="topbar">
-    <span class="zuno-logo">zuno</span>
-    <div class="topbar-actions">
-      <div class="wallet-pill">🪙 12,450</div>
-      <div class="notif-btn">🔔</div>
-    </div>
-  </div>
-  <div class="scroll-area">
-    <div class="earn-card">
-      <div class="earn-label">Total Earnings · March 2026</div>
-      <div class="earn-amount">₹84,200</div>
-      <div class="earn-sub">↑ 23% from last month · 847 active subscribers</div>
-    </div>
-    <div class="dash-metrics">
-      <div class="metric-card"><div class="metric-val">847</div><div class="metric-lbl">Subscribers</div><div class="metric-delta">+62 this week</div></div>
-      <div class="metric-card"><div class="metric-val">₹62K</div><div class="metric-lbl">Sub Revenue</div><div class="metric-delta">+18% MoM</div></div>
-      <div class="metric-card"><div class="metric-val">₹14.2K</div><div class="metric-lbl">AI Chat Earnings</div><div class="metric-delta">+41% MoM</div></div>
-      <div class="metric-card"><div class="metric-val">₹8K</div><div class="metric-lbl">Call Earnings</div><div class="metric-delta">+12% MoM</div></div>
-    </div>
-    <div class="section-hd">Quick Actions</div>
-    <div class="action-list">
-      <div class="action-item" onclick="showScreen('s-onboard')">
-        <div class="action-left"><div class="action-icon" style="background:var(--purple-light)">📤</div><div><div class="action-title">Upload Content</div><div class="action-sub">Photo, video or text post</div></div></div>
-        <span style="color:var(--grey)">›</span>
-      </div>
-      <div class="action-item">
-        <div class="action-left"><div class="action-icon" style="background:#E0F7FC">🤖</div><div><div class="action-title">Manage AI Persona</div><div class="action-sub">Update personality training</div></div></div>
-        <span style="color:var(--grey)">›</span>
-      </div>
-      <div class="action-item">
-        <div class="action-left"><div class="action-icon" style="background:var(--pink-light)">📞</div><div><div class="action-title">Call Availability</div><div class="action-sub">Set your bookable slots</div></div></div>
-        <span style="color:var(--grey)">›</span>
-      </div>
-      <div class="action-item">
-        <div class="action-left"><div class="action-icon" style="background:#FEF3C7">💸</div><div><div class="action-title">Withdraw Earnings</div><div class="action-sub">UPI / Bank transfer</div></div></div>
-        <span style="color:var(--grey)">›</span>
-      </div>
-      <div class="action-item" onclick="triggerSec()">
-        <div class="action-left"><div class="action-icon" style="background:#FEE2E2">🔒</div><div><div class="action-title">Privacy Settings</div><div class="action-sub">Screenshot detection, E2EE</div></div></div>
-        <span style="color:var(--grey)">›</span>
-      </div>
-    </div>
-  </div>
+<!-- ======================================================== -->
+<!-- SCREEN: CALL -->
+<!-- ======================================================== -->
+<div id="s-call" class="screen">
+  <div class="call-wrap" id="call-body"></div>
+</div>
+
+<!-- ======================================================== -->
+<!-- SCREEN: BOOKING -->
+<!-- ======================================================== -->
+<div id="s-booking" class="screen">
+  <div class="scroll" id="booking-body" style="padding-bottom:72px"></div>
   <div class="bnav">
-    <div class="bnav-item" onclick="showScreen('s-feed')"><div class="bnav-icon">🏠</div><div class="bnav-label">Feed</div></div>
-    <div class="bnav-item" onclick="showScreen('s-discover')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
-    <div class="bnav-item active"><div class="bnav-icon">✦</div><div class="bnav-label">Create</div></div>
+    <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
+    <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
+    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
     <div class="bnav-item"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
   </div>
 </div>
 
-<!-- ===== ONBOARD SCREEN ===== -->
-<div id="s-onboard" class="screen">
-  <div class="topbar">
-    <span class="zuno-logo">zuno</span>
-    <span style="font-size:13px;color:var(--grey);cursor:pointer" onclick="showScreen('s-dash')">← Back</span>
-  </div>
-  <div class="scroll-area" style="padding:20px">
-    <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:22px;margin-bottom:6px">Become a Creator</div>
-    <div style="font-size:13px;color:var(--grey);margin-bottom:22px;line-height:1.5">Set up subscriptions, train your AI persona, and earn from every interaction.</div>
-    <div style="background:var(--purple-light);border:1.5px solid #D4B8F0;border-radius:14px;padding:14px;margin-bottom:20px">
-      <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;color:var(--purple);margin-bottom:5px">🤖 AI Persona Training</div>
-      <div style="font-size:12px;color:var(--text2);line-height:1.5">Your AI will be available 24/7 when you're offline. Fans can always choose to book a real call with you instead.</div>
-    </div>
-    <div style="margin-bottom:14px"><div style="font-size:11px;font-weight:600;font-family:'Poppins',sans-serif;color:var(--grey);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px">Display Name</div><input style="width:100%;border:1.5px solid var(--border);border-radius:6px;padding:10px 13px;font-size:14px;font-family:'Inter',sans-serif;outline:none" placeholder="Your name"/></div>
-    <div style="margin-bottom:14px"><div style="font-size:11px;font-weight:600;font-family:'Poppins',sans-serif;color:var(--grey);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px">AI Persona Description</div><textarea style="width:100%;border:1.5px solid var(--border);border-radius:6px;padding:10px 13px;font-size:14px;font-family:'Inter',sans-serif;outline:none;min-height:90px;resize:none;line-height:1.5" placeholder="Describe your personality, tone, expertise, how you speak..."></textarea></div>
-    <div style="margin-bottom:14px">
-      <div style="font-size:11px;font-weight:600;font-family:'Poppins',sans-serif;color:var(--grey);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px">Live Call Rate</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        ${['₹25/min','₹50/min','₹100/min','₹250/min'].map((r,i)=>`<div onclick="selectRate(this)" class="tier-card ${i===0?'basic active':''}" style="cursor:pointer"><div class="tier-name">${r}</div><div class="tier-perks" style="color:var(--grey);font-size:11px">Real you, live</div></div>`).join('')}
+<!-- ======================================================== -->
+<!-- SCREEN: MY PROFILE (viewer) -->
+<!-- ======================================================== -->
+<div id="s-me" class="screen">
+  <div class="topbar"><span class="zuno">zuno</span><span style="font-size:13px;color:var(--grey);cursor:pointer" onclick="showScreen('s-home')">← Back</span></div>
+  <div class="scroll" style="padding:20px">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+      <div class="my-avatar">SV</div>
+      <div>
+        <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:18px">Sid V</div>
+        <div style="font-size:13px;color:var(--grey);margin:2px 0">@sidv · Viewer</div>
+        <div style="font-size:12px;color:var(--purple);font-weight:600;margin-top:4px">🪙 240 credits</div>
       </div>
     </div>
-    <button class="btn-primary" onclick="alert('Profile launched! Fans can now subscribe and book calls or chat with your AI.')">Launch Profile →</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:20px">
+      <div style="text-align:center;background:var(--bg2);border-radius:12px;padding:12px"><div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:18px;color:var(--purple)" id="me-sub-count">0</div><div style="font-size:10px;color:var(--grey);margin-top:2px">Subscriptions</div></div>
+      <div style="text-align:center;background:var(--bg2);border-radius:12px;padding:12px"><div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:18px;color:var(--purple)">12</div><div style="font-size:10px;color:var(--grey);margin-top:2px">Saved</div></div>
+      <div style="text-align:center;background:var(--bg2);border-radius:12px;padding:12px"><div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:18px;color:var(--purple)">5</div><div style="font-size:10px;color:var(--grey);margin-top:2px">Calls booked</div></div>
+    </div>
+    <div style="background:linear-gradient(135deg,#F3E8FF,#FFE8EE);border-radius:var(--card-r);padding:16px;margin-bottom:20px;cursor:pointer" onclick="showScreen('s-create-entry')">
+      <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;margin-bottom:4px">✦ Become a Creator</div>
+      <div style="font-size:12px;color:var(--grey);line-height:1.5">Earn from subscriptions, AI chat, and live calls. Set up in 5 minutes.</div>
+    </div>
+    <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;margin-bottom:10px">My Subscriptions</div>
+    <div id="my-subs-list"></div>
+  </div>
+  <div class="bnav">
+    <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
+    <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
+    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
+    <div class="bnav-item active"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
   </div>
 </div>
 
+<!-- ======================================================== -->
+<!-- SCREEN: CREATE ENTRY -->
+<!-- ======================================================== -->
+<div id="s-create-entry" class="screen">
+  <div class="topbar"><span class="zuno">zuno</span><span style="font-size:13px;color:var(--grey);cursor:pointer" onclick="showScreen('s-home')">← Back</span></div>
+  <div class="scroll" style="padding:20px">
+    <div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:24px;margin-bottom:6px">Start Creating</div>
+    <div style="font-size:13px;color:var(--grey);margin-bottom:22px;line-height:1.5">Share content, build your audience, and earn — from subscriptions, AI chat, and live calls with fans.</div>
+    <div style="background:var(--grad);border-radius:16px;padding:20px;color:#fff;margin-bottom:16px">
+      <div style="font-size:11px;opacity:0.7;margin-bottom:12px;font-family:'Outfit',sans-serif;text-transform:uppercase;letter-spacing:0.5px">How you earn on Zuno</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:10px"><div style="font-size:20px;width:32px;text-align:center">💳</div><div><div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:13px">Monthly subscriptions</div><div style="font-size:11px;opacity:0.7;margin-top:2px">Fans pay ₹79–₹999/mo to access your posts</div></div></div>
+        <div style="display:flex;align-items:center;gap:10px"><div style="font-size:20px;width:32px;text-align:center">🤖</div><div><div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:13px">AI Chat earnings</div><div style="font-size:11px;opacity:0.7;margin-top:2px">Your AI persona earns credits while you sleep</div></div></div>
+        <div style="display:flex;align-items:center;gap:10px"><div style="font-size:20px;width:32px;text-align:center">📞</div><div><div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:13px">Live call bookings</div><div style="font-size:11px;opacity:0.7;margin-top:2px">Set your rate. Fans book real 1-on-1 time</div></div></div>
+      </div>
+    </div>
+    <button class="btn-grad" onclick="showScreen('s-creator-setup')">Set Up My Creator Profile →</button>
+    <button style="width:100%;padding:13px;border-radius:var(--btn-r);background:var(--bg2);border:1.5px solid var(--border);color:var(--text);font-size:14px;font-weight:600;font-family:'Outfit',sans-serif;cursor:pointer;margin-top:10px" onclick="showScreen('s-home')">Maybe later</button>
+  </div>
+  <div class="bnav">
+    <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
+    <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
+    <div class="bnav-item active"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
+    <div class="bnav-item" onclick="showScreen('s-me')"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
+  </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- SCREEN: CREATOR SETUP (onboarding) -->
+<!-- ======================================================== -->
+<div id="s-creator-setup" class="screen">
+  <div class="topbar"><span class="zuno">zuno</span><span style="font-size:13px;color:var(--grey);cursor:pointer" onclick="showScreen('s-create-entry')">← Back</span></div>
+  <div class="scroll" style="padding:20px">
+    <div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:22px;margin-bottom:6px">Creator Profile</div>
+    <div style="font-size:13px;color:var(--grey);margin-bottom:20px;line-height:1.5">Fill in once. Your AI persona is always available for fans — they can also book real time with you.</div>
+    <div style="background:var(--purple-light);border:1.5px solid #D4B8F0;border-radius:var(--card-r);padding:14px;margin-bottom:20px">
+      <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;color:var(--purple);margin-bottom:5px">🤖 AI Persona Training</div>
+      <div style="font-size:12px;color:var(--grey);line-height:1.5">Your AI is available 24/7 when you're offline. Fans can still choose to book a real call with you instead.</div>
+    </div>
+    <div class="form-group"><div class="form-label">Display Name</div><input class="form-input" placeholder="Your name" id="ob-name"/></div>
+    <div class="form-group"><div class="form-label">Handle</div><input class="form-input" placeholder="@yourhandle" id="ob-handle"/></div>
+    <div class="form-group"><div class="form-label">Bio</div><textarea class="form-input" placeholder="Tell your audience about yourself..." id="ob-bio"></textarea></div>
+    <div class="form-group"><div class="form-label">AI Persona Description</div><textarea class="form-input" style="min-height:100px" placeholder="Describe your personality, tone, expertise... the AI will mirror this for fans." id="ob-persona"></textarea></div>
+    <div class="form-group">
+      <div class="form-label">Category</div>
+      <select class="form-input" id="ob-cat">
+        <option value="">Select a category</option>
+        <option>Finance &amp; Investing</option><option>Fitness &amp; Wellness</option>
+        <option>Music &amp; Art</option><option>Comedy</option>
+        <option>Tech &amp; Gaming</option><option>Lifestyle</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <div class="form-label">Subscription Price / month</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="sub-tier-picker">
+        <div class="tier-card prem-t" onclick="pickSubTier(this,'₹99')"><div><div class="tier-name">₹99</div><div class="tier-perks">Starter</div></div></div>
+        <div class="tier-card basic-t" onclick="pickSubTier(this,'₹249')"><div><div class="tier-name">₹249</div><div class="tier-perks">Core</div></div></div>
+        <div class="tier-card basic-t" onclick="pickSubTier(this,'₹499')"><div><div class="tier-name">₹499</div><div class="tier-perks">Premium</div></div></div>
+        <div class="tier-card basic-t" onclick="pickSubTier(this,'₹999')"><div><div class="tier-name">₹999</div><div class="tier-perks">Elite</div></div></div>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="form-label">Live Call Rate</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="call-rate-picker">
+        <div class="tier-card prem-t" onclick="pickCallRate(this,'₹25/min')"><div><div class="tier-name">₹25/min</div><div class="tier-perks">Accessible</div></div></div>
+        <div class="tier-card basic-t" onclick="pickCallRate(this,'₹50/min')"><div><div class="tier-name">₹50/min</div><div class="tier-perks">Standard</div></div></div>
+        <div class="tier-card basic-t" onclick="pickCallRate(this,'₹100/min')"><div><div class="tier-name">₹100/min</div><div class="tier-perks">Premium</div></div></div>
+        <div class="tier-card basic-t" onclick="pickCallRate(this,'₹250/min')"><div><div class="tier-name">₹250/min</div><div class="tier-perks">Elite</div></div></div>
+      </div>
+    </div>
+    <button class="btn-grad" onclick="launchCreatorProfile()">Launch My Creator Profile →</button>
+  </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- SCREEN: CREATOR DASHBOARD (post-onboarding) -->
+<!-- ======================================================== -->
+<div id="s-dash" class="screen">
+  <div class="topbar">
+    <span class="zuno">zuno</span>
+    <div class="topbar-right">
+      <div class="wallet-pill">🪙 12,450</div>
+      <div class="icon-btn">🔔</div>
+    </div>
+  </div>
+  <div class="scroll">
+    <div class="earn-card">
+      <div class="earn-lbl">Total Earnings · March 2026</div>
+      <div class="earn-amt">₹84,200</div>
+      <div class="earn-sub">↑ 23% from last month · 847 active subscribers</div>
+    </div>
+    <div class="dash-grid">
+      <div class="metric-card"><div class="metric-val">847</div><div class="metric-lbl">Subscribers</div><div class="metric-delta">+62 this week</div></div>
+      <div class="metric-card"><div class="metric-val">₹62K</div><div class="metric-lbl">Sub Revenue</div><div class="metric-delta">+18% MoM</div></div>
+      <div class="metric-card"><div class="metric-val">₹14.2K</div><div class="metric-lbl">AI Chat</div><div class="metric-delta">+41% MoM</div></div>
+      <div class="metric-card"><div class="metric-val">₹8K</div><div class="metric-lbl">Live Calls</div><div class="metric-delta">+12% MoM</div></div>
+    </div>
+    <div class="section-hd">Quick Actions</div>
+    <div class="action-list">
+      <div class="action-item"><div class="action-left"><div class="action-icon" style="background:var(--purple-light)">📤</div><div><div class="action-title">Upload Content</div><div class="action-sub">Photo, video or text post</div></div></div><span style="color:var(--grey)">›</span></div>
+      <div class="action-item"><div class="action-left"><div class="action-icon" style="background:#E0F7FC">🤖</div><div><div class="action-title">Manage AI Persona</div><div class="action-sub">Update personality training</div></div></div><span style="color:var(--grey)">›</span></div>
+      <div class="action-item"><div class="action-left"><div class="action-icon" style="background:var(--pink-light)">📞</div><div><div class="action-title">Call Availability</div><div class="action-sub">Set your bookable slots</div></div></div><span style="color:var(--grey)">›</span></div>
+      <div class="action-item"><div class="action-left"><div class="action-icon" style="background:#FEF3C7">💸</div><div><div class="action-title">Withdraw Earnings</div><div class="action-sub">UPI / Bank transfer</div></div></div><span style="color:var(--grey)">›</span></div>
+      <div class="action-item" onclick="document.getElementById('sec-overlay').classList.add('active')"><div class="action-left"><div class="action-icon" style="background:#FEE2E2">🔒</div><div><div class="action-title">Privacy Settings</div><div class="action-sub">Screenshot detection, E2EE</div></div></div><span style="color:var(--grey)">›</span></div>
+      <div class="action-item" onclick="showScreen('s-home')"><div class="action-left"><div class="action-icon" style="background:var(--purple-light)">👁</div><div><div class="action-title">Switch to Viewer</div><div class="action-sub">Browse the app as a fan</div></div></div><span style="color:var(--grey)">›</span></div>
+    </div>
+  </div>
+  <div class="bnav">
+    <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
+    <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
+    <div class="bnav-item active"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
+    <div class="bnav-item" onclick="showScreen('s-me')"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
+  </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- JS -->
+<!-- ======================================================== -->
 <script>
+/* ---- DATA ---- */
 const creators=[
-  {id:1,name:'Aryan Kapoor',handle:'@aryankapoor',emoji:'🦁',bg:'#FEF3C7',cat:'Finance',followers:'84.2K',subPrice:'₹249/mo',callRate:'₹25/min',aiCredits:2,bio:'SEBI-certified advisor. Making finance real for Gen Z.',persona:'I am direct and confident about money. I break down complex Indian market topics using real data. Firm but educational tone.',subscribed:false,posts:[{locked:false,text:'Quick take: why everyone panic-selling bonds this week is wrong. Thread 🧵',media:null,likes:'1.1K',comments:72},{locked:true,text:'My full Q1 watchlist with entry points — exclusively for subscribers.',media:'📊',likes:'3.4K',comments:'210'},{locked:true,text:'The SIP strategy I actually use. Sharing everything — amounts, funds, timing.',media:null,likes:'2.8K',comments:156}]},
-  {id:2,name:'Priya Mehta',handle:'@priyafitmehta',emoji:'🔥',bg:'#FEE2E2',cat:'Fitness',followers:'212K',subPrice:'₹199/mo',callRate:'₹50/min',aiCredits:3,bio:'NASM certified. Body transformation without fad diets.',persona:'I am encouraging but firm. I give very specific workout and nutrition advice. I celebrate small wins. Mix of Hindi and English.',subscribed:true,posts:[{locked:false,text:'Your morning routine is eating your results. Here is what to do instead.',media:'💪',likes:'4.2K',comments:180},{locked:false,text:'3 protein sources under ₹200/week that actually work for Indian diets.',media:null,likes:'6.1K',comments:344},{locked:true,text:'My client Kavya lost 18kg in 5 months. Full plan breakdown inside.',media:'📋',likes:'8.4K',comments:512}]},
-  {id:3,name:'Rohan Dev',handle:'@rohanbuilds',emoji:'⚡',bg:'#DCFCE7',cat:'Tech',followers:'67.8K',subPrice:'₹349/mo',callRate:'₹100/min',aiCredits:5,bio:'Senior SDE. Building in public — real code, real decisions.',persona:'I am nerdy and enthusiastic about tech. I give candid career and system design advice. No fluff, all depth.',subscribed:false,posts:[{locked:false,text:'Why I turned down a ₹60L/yr offer last month. And why it was the right call.',media:null,likes:'12K',comments:890},{locked:true,text:'Actual system design docs from our last product launch. Annotated.',media:'📐',likes:'5.2K',comments:244}]},
-  {id:4,name:'Neha Sharma',handle:'@nehafinds',emoji:'✨',bg:'#FEF9C3',cat:'Lifestyle',followers:'456K',subPrice:'₹99/mo',callRate:'₹25/min',aiCredits:2,bio:'Sustainable lifestyle. Budget luxury.',persona:'I am warm and conversational. Very specific product recs. Love suggesting budget alternatives.',subscribed:false,posts:[{locked:false,text:'Found the best dupe for Sol de Janeiro at 1/5 the price. Link in bio.',media:'🛍️',likes:'22K',comments:1200},{locked:true,text:'My full skincare routine — the unfiltered version including what failed.',media:'🧴',likes:'15K',comments:890}]},
-  {id:5,name:'Ananya Rao',handle:'@ananya_lol',emoji:'😂',bg:'#F3E8FF',cat:'Comedy',followers:'1.2M',subPrice:'₹79/mo',callRate:'₹25/min',aiCredits:2,bio:'Stand-up comic from Bangalore. Weekly exclusive bits.',persona:'I am playful and witty. Absurdist takes on Indian life. Self-deprecating humour. Very warm.',subscribed:true,posts:[{locked:false,text:'Went to a "wellness retreat" in Coorg. It was just a farm with no WiFi. A thread.',media:null,likes:'45K',comments:3100},{locked:false,text:'POV: Every family WhatsApp group during any cricket match ever.',media:'📱',likes:'38K',comments:2800}]}
+  {id:1,name:'Aryan Kapoor',handle:'@aryankapoor',emoji:'🦁',bg:'#FEF3C7',cat:'Finance',followers:'84.2K',subPrice:'₹249',callRate:'₹25/min',aiCredits:2,bio:'SEBI-certified advisor making finance real for Gen Z. No jargon, just results.',persona:'I am direct and confident about money. I break down complex Indian market topics using real data. Firm but always educational.',subscribed:false,
+   posts:[
+    {title:'Why everyone panic-selling bonds this week is completely wrong',thumb:'📊',bg:'#FFFBEB',dur:'8:24',views:'124K',time:'2 days ago',free:true,teaser:'Markets are spooked but the data tells a very different story. Here is my full breakdown.'},
+    {title:'My actual SIP allocation for FY26 — amounts, funds, timing revealed',thumb:'💰',bg:'#F0FDF4',dur:'14:02',views:'89K',time:'5 days ago',free:false,teaser:''},
+    {title:'3 undervalued small-caps nobody is talking about right now',thumb:'📈',bg:'#EFF6FF',dur:'11:45',views:'211K',time:'1 week ago',free:false,teaser:''},
+  ]},
+  {id:2,name:'Priya Mehta',handle:'@priyafitmehta',emoji:'🔥',bg:'#FEE2E2',cat:'Fitness',followers:'212K',subPrice:'₹199',callRate:'₹50/min',aiCredits:3,bio:'NASM certified. Body transformation without fad diets. 3000+ clients transformed.',persona:'I am encouraging but firm. Very specific workout and nutrition advice. I celebrate small wins. Mix of Hindi and English naturally.',subscribed:true,
+   posts:[
+    {title:'Your morning routine is eating your results — here is what to fix',thumb:'💪',bg:'#FFF1F1',dur:'6:18',views:'445K',time:'1 day ago',free:true,teaser:'Most people make one mistake that kills their entire morning. This video fixes it.'},
+    {title:'3 protein sources under ₹200/week for Indian diet goals',thumb:'🥗',bg:'#F0FDF4',dur:'9:44',views:'312K',time:'3 days ago',free:true,teaser:''},
+    {title:'Kavya lost 18kg in 5 months — full plan breakdown',thumb:'📋',bg:'#FEF3C7',dur:'22:10',views:'189K',time:'6 days ago',free:false,teaser:''},
+  ]},
+  {id:3,name:'Rohan Dev',handle:'@rohanbuilds',emoji:'⚡',bg:'#DCFCE7',cat:'Tech',followers:'67.8K',subPrice:'₹349',callRate:'₹100/min',aiCredits:5,bio:'Senior SDE. Building in public — real code, real product decisions.',persona:'I am nerdy and enthusiastic. Candid career and system design advice. No fluff, all depth.',subscribed:false,
+   posts:[
+    {title:'Why I turned down ₹60L/yr — and why it was the right call',thumb:'💼',bg:'#F0FDF4',dur:'18:33',views:'521K',time:'3 days ago',free:true,teaser:'A lot of you asked about this. Full story, no sugar-coating.'},
+    {title:'System design docs from our last product launch — annotated',thumb:'📐',bg:'#EFF6FF',dur:'31:04',views:'45K',time:'1 week ago',free:false,teaser:''},
+  ]},
+  {id:4,name:'Neha Sharma',handle:'@nehafinds',emoji:'✨',bg:'#FEF9C3',cat:'Lifestyle',followers:'456K',subPrice:'₹99',callRate:'₹25/min',aiCredits:2,bio:'Sustainable lifestyle. Budget luxury. Making everyday life feel premium.',persona:'Warm and conversational. Very specific product recs. Love suggesting budget-friendly alternatives.',subscribed:true,
+   posts:[
+    {title:'Found the best Sol de Janeiro dupe at 1/5 the price',thumb:'🛍️',bg:'#FEFCE8',dur:'5:12',views:'889K',time:'12 hrs ago',free:true,teaser:'You are going to want to see this. The scent is 95% identical.'},
+    {title:'My full skincare routine — the unfiltered version including what failed',thumb:'🧴',bg:'#F0FDF4',dur:'19:28',views:'334K',time:'4 days ago',free:false,teaser:''},
+  ]},
+  {id:5,name:'Ananya Rao',handle:'@ananya_lol',emoji:'😂',bg:'#F3E8FF',cat:'Comedy',followers:'1.2M',subPrice:'₹79',callRate:'₹25/min',aiCredits:2,bio:'Stand-up comic from Bangalore. Weekly exclusive bits for subscribers.',persona:'Playful and witty. Absurdist takes on Indian life. Self-deprecating humour. Very warm with fans.',subscribed:false,
+   posts:[
+    {title:'Went to a "wellness retreat" in Coorg. It was just a farm with no WiFi.',thumb:'😭',bg:'#FAF5FF',dur:'12:07',views:'2.1M',time:'2 days ago',free:true,teaser:'A thread. And then a video. And then a breakdown.'},
+    {title:'POV: Every family WhatsApp group during any cricket match ever',thumb:'📱',bg:'#FEF3C7',dur:'4:44',views:'3.4M',time:'5 days ago',free:true,teaser:''},
+  ]},
 ];
 
+const trending=[
+  {title:'I turned down ₹60L/yr — full story',cid:3,pid:0,views:'521K',rank:'🔥 #1',live:false},
+  {title:'Sol de Janeiro dupe at 1/5 the price',cid:4,pid:0,views:'889K',rank:'🔥 #2',live:false},
+  {title:'Wellness retreat = farm with no WiFi 😂',cid:5,pid:0,views:'2.1M',rank:'🔥 #3',live:true},
+  {title:'Panic-selling bonds? You\'re wrong.',cid:1,pid:0,views:'124K',rank:'🔥 #4',live:false},
+  {title:'Fix your morning routine NOW',cid:2,pid:0,views:'445K',rank:'🔥 #5',live:false},
+];
+
+const cats=[
+  {name:'Finance',emoji:'💹',bg:'#FFFBEB',color:'#B45309'},
+  {name:'Fitness',emoji:'💪',bg:'#FFF1F2',color:'#BE185D'},
+  {name:'Comedy',emoji:'😂',bg:'#FAF5FF',color:'#7C3AED'},
+  {name:'Tech',emoji:'⚡',bg:'#F0FDF4',color:'#15803D'},
+  {name:'Music',emoji:'🎵',bg:'#EFF6FF',color:'#1D4ED8'},
+  {name:'Lifestyle',emoji:'✨',bg:'#FEFCE8',color:'#A16207'},
+];
+
+/* ---- STATE ---- */
 let currentCreator=null;
+let currentPost=null;
 let chatMsgs=[];
 let chatCredits=240;
-let callSeconds=0;
+let callSecs=0;
 let callInterval=null;
-let callBalance=500;
+let pendingSubCreatorId=null;
+let selectedSubTier='₹99';
+let selectedCallRate='₹25/min';
 
+/* ---- NAVIGATION ---- */
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo(0,0);
 }
 
-function triggerSec(){document.getElementById('sec-overlay').classList.add('active')}
-function closeSec(){document.getElementById('sec-overlay').classList.remove('active')}
-function closeInvoice(){
-  document.getElementById('invoice-modal').classList.remove('active');
-  if(currentCreator)openProfile(currentCreator.id);
-  else showScreen('s-discover');
-}
-function closeTierModal(){
-  document.getElementById('tier-modal').classList.remove('active');
+/* ---- FILTER CHIP ---- */
+function filterChip(el,cat){
+  document.querySelectorAll('#home-chips .chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  buildFeed(cat);
 }
 
+/* ---- BUILD TRENDING ---- */
+function buildTrending(){
+  const c=creators;
+  document.getElementById('trending-row').innerHTML=trending.map(t=>{
+    const cr=c.find(x=>x.id===t.cid);
+    return`<div class="trend-tile" onclick="openContent(${t.cid},${t.pid})">
+      <div class="trend-thumb" style="background:${cr.bg}">
+        <span>${cr.emoji}</span>
+        <div class="trend-rank">${t.rank}</div>
+        ${t.live?'<div class="trend-live-badge"><div class="live-dot"></div>LIVE</div>':''}
+        <div class="wm"><span>ZUNO</span></div>
+      </div>
+      <div class="trend-body">
+        <div class="trend-title">${t.title}</div>
+        <div class="trend-meta"><span>${cr.name.split(' ')[0]}</span><span class="trend-views">${t.views}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ---- BUILD BUBBLES ---- */
 function buildBubbles(){
-  const el=document.getElementById('creator-bubbles');
-  el.innerHTML=creators.filter(c=>c.subscribed).concat(creators.filter(c=>!c.subscribed)).map(c=>`
-    <div class="creator-bubble" onclick="openProfile(${c.id})">
-      <div class="creator-ring"><div class="creator-ring-inner" style="background:${c.bg}">${c.emoji}</div></div>
-      <div class="creator-bubble-name">${c.name.split(' ')[0]}</div>
-    </div>
-  `).join('');
+  document.getElementById('suggest-bubbles').innerHTML=creators.map(c=>`
+    <div class="bubble-item" onclick="openCreatorProfile(${c.id})">
+      <div class="bubble-ring"><div class="bubble-inner" style="background:${c.bg}">${c.emoji}</div></div>
+      <div class="bubble-name">${c.name.split(' ')[0]}</div>
+      <div class="bubble-price">₹${c.subPrice.replace('₹','')}/mo</div>
+    </div>`).join('');
 }
 
-function buildFeed(){
-  const el=document.getElementById('feed-posts');
-  let html='';
-  const subscribed=creators.filter(c=>c.subscribed);
-  if(!subscribed.length){html='<div style="text-align:center;padding:40px 20px;color:var(--grey)"><div style="font-size:36px;margin-bottom:12px">📭</div><div style="font-family:Poppins,sans-serif;font-weight:600;margin-bottom:6px">No subscriptions yet</div><div style="font-size:13px">Explore creators to follow</div></div>';document.getElementById('feed-posts').innerHTML=html;return;}
-  subscribed.forEach(c=>{
-    c.posts.forEach(p=>{
-      html+=`<div class="post">
-        <div class="post-head">
-          <div class="post-ava" style="background:${c.bg}">${c.emoji}</div>
-          <div><div class="post-name">${c.name}</div><div class="post-time">2h ago · ${c.cat} <span style="color:var(--blue);font-size:10px">🔒E2E</span></div></div>
-        </div>
-        ${p.media?`<div class="post-media" style="background:${c.bg}"><span>${p.media}</span><div class="post-watermark"><span>ZUNO</span></div>${p.locked?`<div class="post-locked-overlay"><div style="font-size:28px">🔒</div><div class="lock-txt">Subscriber only</div><button class="btn-primary btn-sm" onclick="openTierModal(${c.id})" style="font-size:12px;padding:8px 18px;width:auto;margin-top:6px">Unlock</button></div>`:''}</div>`:''}
-        <div class="post-body"><div class="post-text">${p.locked&&!p.media?'<span style="filter:blur(4px)">'+p.text+'</span>':p.text}</div></div>
-        <div class="post-actions"><div class="p-action">♡ ${p.likes}</div><div class="p-action">💬 ${p.comments}</div><div class="p-action">↗ Share</div></div>
-      </div>`;
-    });
+/* ---- BUILD FEED ---- */
+function buildFeed(filter='All'){
+  let items=[];
+  creators.forEach(cr=>{
+    if(filter!=='All'&&cr.cat!==filter)return;
+    cr.posts.forEach((p,i)=>items.push({...p,cid:cr.id,pid:i,cr}));
   });
-  html+=`<div class="sub-banner">
-    <div class="sub-banner-title">Discover more creators</div>
-    <div class="sub-banner-sub">Unlock exclusive content from 500+ verified creators</div>
-    <button class="btn-primary" onclick="showScreen('s-discover')">Explore →</button>
-  </div>`;
-  el.innerHTML=html;
+  items.sort(()=>Math.random()-0.5);
+  document.getElementById('main-feed').innerHTML=items.map(p=>`
+    <div class="feed-item" onclick="openContent(${p.cid},${p.pid})">
+      <div class="feed-thumb" style="background:${p.bg}">
+        <span>${p.thumb}</span>
+        <div class="wm"><span>ZUNO</span></div>
+        <div class="thumb-duration">${p.dur}</div>
+        ${!p.free?'<div class="thumb-sub">SUB</div>':''}
+      </div>
+      <div class="feed-info">
+        <div class="feed-creator-row">
+          <div class="feed-ava-sm" style="background:${p.cr.bg}">${p.cr.emoji}</div>
+          <div class="feed-creator-name">${p.cr.name}</div>
+        </div>
+        <div class="feed-title">${p.title}</div>
+        <div class="feed-stats">
+          <span>${p.views} views</span><span>·</span><span>${p.time}</span>
+          <span class="tag ${p.free?'tag-free':'tag-sub'}">${p.free?'Free':'Sub only'}</span>
+        </div>
+      </div>
+    </div><div class="divider"></div>`).join('');
 }
 
-function buildDiscover(){
-  const el=document.getElementById('discover-grid');
-  el.innerHTML=creators.map(c=>`
-    <div onclick="openProfile(${c.id})" style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer">
-      <div style="width:52px;height:52px;border-radius:50%;background:${c.bg};display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">${c.emoji}</div>
+/* ---- BUILD EXPLORE ---- */
+function buildExplore(){
+  document.getElementById('cat-grid').innerHTML=cats.map(c=>`
+    <div style="background:${c.bg};border-radius:var(--card-r);padding:16px 14px;cursor:pointer;border:1.5px solid ${c.bg}" onclick="filterAndGo('${c.name}')">
+      <div style="font-size:28px;margin-bottom:6px">${c.emoji}</div>
+      <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;color:${c.color}">${c.name}</div>
+    </div>`).join('');
+  document.getElementById('explore-list').innerHTML=creators.map(c=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border2);cursor:pointer" onclick="openCreatorProfile(${c.id})">
+      <div style="width:48px;height:48px;border-radius:50%;background:${c.bg};display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">${c.emoji}</div>
       <div style="flex:1">
-        <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:14px">${c.name} ${c.subscribed?'<span class="tag tag-purple" style="font-size:10px;padding:2px 8px;margin-left:4px">Following</span>':''}</div>
-        <div style="font-size:12px;color:var(--grey);margin:2px 0">${c.handle} · ${c.followers} followers</div>
-        <div style="display:flex;gap:6px;margin-top:5px"><span class="tag tag-grey">${c.cat}</span><span class="tag tag-purple">${c.subPrice}</span><span class="tag tag-blue">📞 ${c.callRate}</span></div>
+        <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:14px">${c.name}${c.subscribed?' <span class="tag tag-sub" style="font-size:9px">Following</span>':''}</div>
+        <div style="font-size:12px;color:var(--grey);margin:2px 0">${c.handle} · ${c.followers}</div>
+        <div style="font-size:11px;color:var(--purple);font-weight:600">${c.subPrice}/mo · 📞 ${c.callRate}</div>
       </div>
       <span style="color:var(--grey);font-size:18px">›</span>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 
-function openProfile(id){
-  currentCreator=creators.find(c=>c.id===id);
-  const c=currentCreator;
-  const sub=c.subscribed;
-  const html=`
-    <div class="profile-banner" style="background:linear-gradient(135deg,${c.bg},#fff)">
-      <div class="profile-banner-back" style="background:rgba(0,0,0,0.2)" onclick="showScreen('s-discover')">←</div>
-      <div class="profile-ava" style="background:${c.bg}">${c.emoji}</div>
-    </div>
-    <div class="profile-info-row">
-      <div>
-        <div class="profile-name">${c.name}</div>
-        <div class="profile-handle">${c.handle} · ${c.cat}</div>
-        <div class="profile-bio">${c.bio}</div>
+function filterAndGo(cat){
+  showScreen('s-home');
+  setTimeout(()=>{
+    const chip=[...document.querySelectorAll('#home-chips .chip')].find(c=>c.textContent===cat);
+    if(chip)chip.click();
+  },100);
+}
+
+/* ---- BUILD MY SUBS ---- */
+function buildMySubs(){
+  const subs=creators.filter(c=>c.subscribed);
+  document.getElementById('me-sub-count').textContent=subs.length;
+  document.getElementById('my-subs-list').innerHTML=subs.length
+    ?subs.map(c=>`<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border2);cursor:pointer" onclick="openCreatorProfile(${c.id})">
+      <div style="width:44px;height:44px;border-radius:50%;background:${c.bg};display:flex;align-items:center;justify-content:center;font-size:20px">${c.emoji}</div>
+      <div style="flex:1"><div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:14px">${c.name}</div><div style="font-size:12px;color:var(--grey)">${c.subPrice}/mo · ${c.cat}</div></div>
+      <span style="color:var(--grey)">›</span></div>`).join('')
+    :'<div style="text-align:center;padding:24px;color:var(--grey);font-size:13px">No subscriptions yet.<br>Explore creators to start.</div>';
+}
+
+/* ---- OPEN CONTENT VIEWER ---- */
+function openContent(cid,pid){
+  const cr=creators.find(c=>c.id===cid);
+  const p=cr.posts[pid];
+  currentCreator=cr;currentPost=p;
+  const locked=!p.free&&!cr.subscribed;
+  document.getElementById('viewer-video-area').innerHTML=`
+    <div class="viewer-video" style="background:${p.bg}">
+      <div class="viewer-back" onclick="showScreen('s-home')">←</div>
+      <span>${p.thumb}</span>
+      <div style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.7);color:#fff;font-size:10px;font-weight:600;font-family:'Outfit',sans-serif;border-radius:4px;padding:2px 8px">${p.dur}</div>
+    </div>`;
+  document.getElementById('viewer-body').innerHTML=`
+    <div class="viewer-title">${p.title}</div>
+    <div class="viewer-meta">
+      <div class="viewer-creator" onclick="openCreatorProfile(${cr.id})" style="cursor:pointer">
+        <div class="viewer-ava" style="background:${cr.bg}">${cr.emoji}</div>
+        <div><div class="viewer-cname">${cr.name}</div><div class="viewer-csub">${cr.followers} followers · ${cr.cat}</div></div>
       </div>
-      <button class="${sub?'btn-outline btn-sm':'btn-primary btn-sm'}" onclick="toggleSub(${c.id})">${sub?'Following':'Subscribe'}</button>
+      <button class="${cr.subscribed?'btn-outline btn-sm':'btn-grad btn-sm'}" onclick="quickToggleSub(${cr.id},${pid})">${cr.subscribed?'Following':'Subscribe'}</button>
     </div>
-    <div class="profile-stats">
-      <div class="p-stat"><div class="p-stat-num">${c.followers}</div><div class="p-stat-lbl">Followers</div></div>
-      <div class="p-stat"><div class="p-stat-num">${c.posts.length * 14}</div><div class="p-stat-lbl">Posts</div></div>
+    <div class="viewer-actions">
+      <div class="v-action"><div class="v-action-icon">♡</div><div class="v-action-lbl">Like</div></div>
+      <div class="v-action"><div class="v-action-icon">💬</div><div class="v-action-lbl">Comment</div></div>
+      <div class="v-action"><div class="v-action-icon">↗</div><div class="v-action-lbl">Share</div></div>
+      <div class="v-action"><div class="v-action-icon">🔖</div><div class="v-action-lbl">Save</div></div>
+    </div>
+    ${locked?`
+    <div class="locked-gate">
+      <div class="locked-gate-icon">🔒</div>
+      <div class="locked-gate-title">Subscriber-only content</div>
+      <div class="locked-gate-sub">Subscribe to ${cr.name} to unlock this and all their exclusive posts.</div>
+      <button class="btn-grad" style="margin-bottom:12px" onclick="openTierModal(${cr.id},${pid})">Subscribe · ${cr.subPrice}/mo</button>
+      <div style="font-size:11px;color:var(--grey);margin-bottom:10px">or talk to them directly</div>
+      <div class="interact-grid">
+        <div class="int-card ai-c" onclick="openChat(${cr.id})"><div class="int-card-icon">🤖</div><div class="int-card-title">AI Chat</div><div class="int-card-rate">${cr.aiCredits} cr/msg</div></div>
+        <div class="int-card call-c" onclick="openBooking(${cr.id})"><div class="int-card-icon">📞</div><div class="int-card-title">Real Call</div><div class="int-card-rate">${cr.callRate}</div></div>
+      </div>
+    </div>`:`
+    <div style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:16px">${p.teaser||'Full content available below.'}</div>
+    <div style="background:var(--bg2);border-radius:12px;padding:14px;margin-bottom:16px">
+      <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;margin-bottom:10px">Talk to ${cr.name}</div>
+      <div class="interact-grid">
+        <div class="int-card ai-c" onclick="openChat(${cr.id})"><div class="int-card-icon">🤖</div><div class="int-card-title">AI Chat</div><div class="int-card-rate">${cr.aiCredits} cr/msg · 24/7</div></div>
+        <div class="int-card call-c" onclick="openBooking(${cr.id})"><div class="int-card-icon">📞</div><div class="int-card-title">Real Call</div><div class="int-card-rate">${cr.callRate} · Book slot</div></div>
+      </div>
+    </div>`}
+    <div class="e2e-notice">🔒 E2E encrypted · Zuno cannot read your chats or calls</div>`;
+  showScreen('s-viewer');
+}
+
+function quickToggleSub(cid,pid){
+  const cr=creators.find(c=>c.id===cid);
+  if(!cr.subscribed)openTierModal(cid,pid);
+  else{cr.subscribed=false;refreshAll();openContent(cid,pid);}
+}
+
+/* ---- CREATOR PROFILE ---- */
+function openCreatorProfile(id){
+  const cr=creators.find(c=>c.id===id);
+  currentCreator=cr;
+  document.getElementById('creator-profile-body').innerHTML=`
+    <div class="prof-banner" style="background:linear-gradient(135deg,${cr.bg},#fff)">
+      <div class="prof-back" onclick="showScreen('s-home')">←</div>
+      <div class="prof-ava" style="background:${cr.bg}">${cr.emoji}</div>
+    </div>
+    <div class="prof-info">
+      <div>
+        <div class="prof-name">${cr.name}</div>
+        <div class="prof-handle">${cr.handle} · ${cr.cat}</div>
+        <div class="prof-bio">${cr.bio}</div>
+      </div>
+      <button class="${cr.subscribed?'btn-outline btn-sm':'btn-grad btn-sm'}" onclick="openTierModal(${cr.id},null)">${cr.subscribed?'Following':'Subscribe'}</button>
+    </div>
+    <div class="prof-stats">
+      <div class="p-stat"><div class="p-stat-num">${cr.followers}</div><div class="p-stat-lbl">Followers</div></div>
+      <div class="p-stat"><div class="p-stat-num">${cr.posts.length*14}</div><div class="p-stat-lbl">Posts</div></div>
       <div class="p-stat"><div class="p-stat-num">4.9★</div><div class="p-stat-lbl">Rating</div></div>
     </div>
-    <div class="interact-grid">
-      <div class="interact-card ai" onclick="openChat(${c.id})">
-        <div class="ic-icon">🤖</div>
-        <div class="ic-title">AI Chat</div>
-        <div class="ic-sub">Available 24/7 · Always in character</div>
-        <div class="ic-rate">${c.aiCredits} credits/msg</div>
+    <div class="interact-full">
+      <div class="big-int ai" onclick="openChat(${cr.id})">
+        <div class="big-int-icon">🤖</div>
+        <div class="big-int-title">AI Chat</div>
+        <div class="big-int-sub">Available 24/7 · Always in character</div>
+        <div class="big-int-rate">${cr.aiCredits} credits/msg</div>
       </div>
-      <div class="interact-card live-call" onclick="startCallBooking(${c.id})">
-        <div class="ic-icon">📞</div>
-        <div class="ic-title">Real Call</div>
-        <div class="ic-sub">The actual ${c.name.split(' ')[0]} · Book a slot</div>
-        <div class="ic-rate">${c.callRate}</div>
-      </div>
-    </div>
-    <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:12px 16px;margin:0 18px 16px;font-size:12px;color:#166534;display:flex;align-items:center;gap:8px">
-      🔒 All calls and chats are end-to-end encrypted. Even Zuno cannot read them.
-    </div>
-    <div class="section-hd">Subscription Tiers</div>
-    <div class="tiers">
-      <div class="tier-card basic ${sub?'active':''}" onclick="openTierModal(${c.id})">
-        <div class="tier-left"><div class="tier-name">Basic</div><div class="tier-perks">Feed access · AI chat</div></div>
-        <div><div class="tier-price">₹99</div><div class="tier-period">/month</div></div>
-      </div>
-      <div class="tier-card premium ${sub?'active':''}" onclick="openTierModal(${c.id})">
-        <div class="tier-left"><div class="tier-name">Premium</div><div class="tier-perks">All content · 1 call credit</div></div>
-        <div><div class="tier-price">${c.subPrice.split('/')[0]}</div><div class="tier-period">/month</div></div>
-      </div>
-      <div class="tier-card vip" onclick="openTierModal(${c.id})">
-        <div class="tier-left"><div class="tier-name" style="color:#fff">VIP</div><div class="tier-perks" style="color:rgba(255,255,255,0.7)">Everything + priority call access</div></div>
-        <div><div class="tier-price" style="color:#fff">₹999</div><div class="tier-period" style="color:rgba(255,255,255,0.7)">/month</div></div>
+      <div class="big-int call" onclick="openBooking(${cr.id})">
+        <div class="big-int-icon">📞</div>
+        <div class="big-int-title">Real Call</div>
+        <div class="big-int-sub">The actual ${cr.name.split(' ')[0]} · Book a slot</div>
+        <div class="big-int-rate">${cr.callRate}</div>
       </div>
     </div>
-    <div class="section-hd">Content</div>
-    <div style="padding:0 18px 80px">
-      ${c.posts.map(p=>`
-        <div style="border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:12px">
-          ${p.media?`<div class="post-media" style="background:${c.bg};height:140px"><span>${p.media}</span><div class="post-watermark"><span>ZUNO</span></div>${(p.locked&&!sub)?`<div class="post-locked-overlay"><div style="font-size:24px">🔒</div><div class="lock-txt">Subscribe to unlock</div></div>`:''}</div>`:''}
-          <div style="padding:12px 14px">
-            <div style="font-size:14px;color:var(--text);line-height:1.6;${p.locked&&!sub&&!p.media?'filter:blur(3px)':''}">${p.text}</div>
-            <div style="display:flex;gap:14px;margin-top:10px"><span style="font-size:12px;color:var(--grey)">♡ ${p.likes}</span><span style="font-size:12px;color:var(--grey)">💬 ${p.comments}</span></div>
+    <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:11px 14px;margin:0 18px 14px;font-size:12px;color:#166534;display:flex;align-items:center;gap:8px">
+      🔒 All chats and calls are end-to-end encrypted. Even Zuno cannot access them.
+    </div>
+    <div class="section-hd" style="padding-top:4px">Subscription Tiers</div>
+    <div class="tier-cards">
+      <div class="tier-card basic-t" onclick="openTierModal(${cr.id},null)"><div><div class="tier-name">Basic</div><div class="tier-perks">Feed access · AI chat</div></div><div><div class="tier-price" style="font-size:18px">₹99</div><div class="tier-period">/month</div></div></div>
+      <div class="tier-card prem-t" onclick="openTierModal(${cr.id},null)"><div><div class="tier-name">Premium</div><div class="tier-perks">All content · 1 call credit</div></div><div><div class="tier-price">${cr.subPrice}</div><div class="tier-period">/month</div></div></div>
+      <div class="tier-card vip-t" onclick="openTierModal(${cr.id},null)"><div><div class="tier-name">VIP</div><div class="tier-perks">Everything + priority calls</div></div><div><div class="tier-price">₹999</div><div class="tier-period">/month</div></div></div>
+    </div>
+    <div class="section-hd">Posts</div>
+    <div style="padding:0 18px 16px">
+      ${cr.posts.map((p,i)=>`
+        <div style="border:1px solid var(--border2);border-radius:var(--card-r);overflow:hidden;margin-bottom:10px;cursor:pointer" onclick="openContent(${cr.id},${i})">
+          <div style="height:110px;background:${p.bg};display:flex;align-items:center;justify-content:center;font-size:36px;position:relative">
+            ${p.thumb}
+            <div class="wm"><span>ZUNO</span></div>
+            ${!p.free&&!cr.subscribed?'<div style="position:absolute;inset:0;background:var(--overlay);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;backdrop-filter:blur(4px)"><div style="font-size:22px">🔒</div><div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:12px;color:var(--purple)">Subscribers only</div></div>':''}
           </div>
-        </div>
-      `).join('')}
-    </div>
-  `;
-  document.getElementById('profile-body').innerHTML=html;
-  showScreen('s-profile');
+          <div style="padding:10px 12px">
+            <div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:13px;line-height:1.35">${p.title}</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="font-size:11px;color:var(--grey)">${p.views} views · ${p.time}</span><span class="tag ${p.free?'tag-free':'tag-sub'}">${p.free?'Free':'Sub'}</span></div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  showScreen('s-creator-profile');
 }
 
-function toggleSub(id){
-  const c=creators.find(x=>x.id===id);
-  c.subscribed=!c.subscribed;
-  buildBubbles();buildFeed();buildDiscover();
-  openProfile(id);
-}
-
-function openTierModal(id){
-  const c=creators.find(x=>x.id===id)||currentCreator;
-  document.getElementById('tier-modal-title').textContent='Subscribe to '+c.name;
-  document.getElementById('tier-modal-tiers').innerHTML=`
-    <div class="tier-card basic active"><div class="tier-left"><div class="tier-name">Basic</div><div class="tier-perks">Feed + AI chat</div></div><div><div class="tier-price">₹99</div><div class="tier-period">/mo</div></div></div>
-    <div class="tier-card premium active"><div class="tier-left"><div class="tier-name">Premium</div><div class="tier-perks">All content · 1 call credit</div></div><div><div class="tier-price">${c.subPrice.split('/')[0]}</div><div class="tier-period">/mo</div></div></div>
-    <div class="tier-card vip"><div class="tier-left"><div class="tier-name" style="color:#fff">VIP</div><div class="tier-perks" style="color:rgba(255,255,255,0.7)">Everything + priority</div></div><div><div class="tier-price" style="color:#fff">₹999</div><div class="tier-period" style="color:rgba(255,255,255,0.7)">/mo</div></div></div>
-  `;
+/* ---- TIER MODAL ---- */
+function openTierModal(cid,pid){
+  const cr=creators.find(c=>c.id===cid);
+  pendingSubCreatorId=cid;
+  document.getElementById('tier-modal-title').textContent='Subscribe to '+cr.name;
+  document.getElementById('tier-modal-body').innerHTML=`
+    <div class="tier-card basic-t" style="cursor:default"><div><div class="tier-name">Basic</div><div class="tier-perks">Feed access + AI chat</div></div><div><div class="tier-price" style="font-size:18px">₹99</div><div class="tier-period">/mo</div></div></div>
+    <div class="tier-card prem-t" style="cursor:default"><div><div class="tier-name">Premium</div><div class="tier-perks">All content + 1 call credit</div></div><div><div class="tier-price">${cr.subPrice}</div><div class="tier-period">/mo</div></div></div>
+    <div class="tier-card vip-t" style="cursor:default"><div><div class="tier-name">VIP</div><div class="tier-perks">Everything + priority calls</div></div><div><div class="tier-price">₹999</div><div class="tier-period">/mo</div></div></div>`;
   document.getElementById('tier-modal').classList.add('active');
 }
 
-function startCallBooking(id){
-  const c=creators.find(x=>x.id===id);
-  currentCreator=c;
-  const slots=['10:00 AM','10:30 AM','11:00 AM','2:00 PM','3:30 PM','4:00 PM','5:00 PM','6:30 PM','7:00 PM'];
-  const booked=[1,3,6];
-  const html=`
-    <div style="padding:20px;background:#fff;min-height:100vh">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
-        <button onclick="openProfile(${c.id})" style="border:1px solid var(--border);background:#fff;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:'Poppins',sans-serif">← Back</button>
-        <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:17px">Book a Real Call</div>
-      </div>
-      <div style="display:flex;align-items:center;gap:12px;background:var(--bg2);border-radius:14px;padding:14px;margin-bottom:20px">
-        <div style="width:48px;height:48px;border-radius:50%;background:${c.bg};display:flex;align-items:center;justify-content:center;font-size:22px">${c.emoji}</div>
-        <div><div style="font-family:'Poppins',sans-serif;font-weight:700">${c.name}</div><div style="font-size:12px;color:var(--grey)">Live 1-on-1 · ${c.callRate} · Real person</div></div>
-      </div>
-      <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;margin-bottom:12px">Available Today</div>
-      <div class="booking-grid">
-        ${slots.map((s,i)=>`<div class="time-slot ${booked.includes(i)?'booked':''}" onclick="if(!this.classList.contains('booked'))selectSlot(this,'${s}',${c.id})">${s}</div>`).join('')}
-      </div>
-      <div style="margin-top:16px;background:var(--purple-light);border-radius:12px;padding:12px 14px;font-size:12px;color:var(--purple)">🔒 Your call is E2E encrypted. Zuno cannot access the audio or video.</div>
-    </div>
-  `;
-  document.getElementById('profile-body').innerHTML=html;
+function confirmSubscribe(){
+  if(pendingSubCreatorId){
+    const cr=creators.find(c=>c.id===pendingSubCreatorId);
+    cr.subscribed=true;
+    refreshAll();
+  }
+  document.getElementById('tier-modal').classList.remove('active');
+  if(currentCreator)openCreatorProfile(currentCreator.id);
 }
 
-function selectSlot(el,slot,id){
-  document.querySelectorAll('.time-slot').forEach(s=>s.classList.remove('selected'));
-  el.classList.add('selected');
-  setTimeout(()=>startCall(id,slot),600);
-}
-
-function startCall(id,slot){
-  if(callInterval)clearInterval(callInterval);
-  currentCreator=creators.find(c=>c.id===id);
-  const c=currentCreator;
-  callSeconds=0;callBalance=500;
-  const rateNum=parseInt(c.callRate.replace(/[^0-9]/g,''));
-  document.getElementById('call-body').innerHTML=`
-    <div style="text-align:center;padding-top:20px">
-      <div style="font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:24px">Live call · ${c.callRate}</div>
-      <div class="call-ava-lg">${c.emoji}</div>
-      <div class="call-name">${c.name}</div>
-      <div class="call-status">Real person · ${c.handle}</div>
-      <div class="call-timer-badge"><div class="call-timer-dot"></div><div class="call-timer-text" id="call-timer">0:00</div></div>
-      <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:20px">Call in progress</div>
-      <div class="call-balance-bar">
-        <div class="call-balance-label">Balance remaining</div>
-        <div class="call-balance-val" id="call-bal">₹500</div>
-      </div>
-    </div>
-    <div style="flex:1"></div>
-    <div class="call-controls" style="padding-bottom:20px">
-      <div class="call-ctrl" style="background:rgba(255,255,255,0.1)">🔇</div>
-      <div class="call-ctrl call-end" onclick="endCall(${id},${rateNum})">📵</div>
-      <div class="call-ctrl" style="background:rgba(255,255,255,0.1)">📷</div>
-    </div>
-  `;
-  showScreen('s-call');
-  callInterval=setInterval(()=>{
-    callSeconds++;
-    const m=Math.floor(callSeconds/60),s=callSeconds%60;
-    const el=document.getElementById('call-timer');
-    if(el)el.textContent=`${m}:${s<10?'0'+s:s}`;
-    const spent=(callSeconds/60)*rateNum;
-    const bal=Math.max(0,500-spent);
-    const bel=document.getElementById('call-bal');
-    if(bel)bel.textContent='₹'+bal.toFixed(0);
-    if(bal<=0)endCall(id,rateNum);
-  },1000);
-}
-
-function endCall(id,rate){
-  clearInterval(callInterval);callInterval=null;
-  const c=creators.find(x=>x.id===id);
-  const m=Math.floor(callSeconds/60),s=callSeconds%60;
-  const cost=(callSeconds/60)*rate;
-  const fee=cost*0.15;
-  document.getElementById('inv-creator').textContent=c.name;
-  document.getElementById('inv-duration').textContent=`${m}m ${s}s`;
-  document.getElementById('inv-rate').textContent=c.callRate;
-  document.getElementById('inv-cost').textContent='₹'+cost.toFixed(2);
-  document.getElementById('inv-fee').textContent='₹'+fee.toFixed(2);
-  document.getElementById('inv-total').textContent='₹'+(cost+fee).toFixed(2);
-  showScreen('s-profile');
-  document.getElementById('invoice-modal').classList.add('active');
-}
-
-function openChat(id){
-  currentCreator=creators.find(c=>c.id===id);
-  const c=currentCreator;
-  chatMsgs=[{role:'ai',text:`Hey! I'm ${c.name}'s AI — trained to respond just like them. This chat is end-to-end encrypted. What would you like to talk about?`}];
+/* ---- OPEN CHAT ---- */
+function openChat(cid){
+  const cr=creators.find(c=>c.id===cid);
+  currentCreator=cr;
+  chatMsgs=[{role:'ai',text:`Hey! I\'m ${cr.name}\'s AI — trained to respond just like them. This chat is private and end-to-end encrypted. What\'s on your mind?`}];
   chatCredits=240;
-  document.getElementById('chat-topbar').innerHTML=`
-    <div class="chat-back" onclick="openProfile(${c.id})">←</div>
-    <div class="chat-ava" style="background:${c.bg}">${c.emoji}</div>
-    <div style="flex:1"><div class="chat-hd-name">AI ${c.name}</div><div class="chat-hd-sub">🔒 E2E encrypted · AI persona</div></div>
-    <div class="wallet-pill" style="font-size:11px">🪙 <span id="chat-cred">240</span></div>
-  `;
-  document.getElementById('chat-rate-label').textContent=`${c.aiCredits} credits/msg`;
-  renderMsgs();
+  document.getElementById('chat-cred-display').textContent=240;
+  document.getElementById('chat-rate-lbl').textContent=`${cr.aiCredits} credits/msg`;
+  document.getElementById('chat-hd').innerHTML=`
+    <div class="chat-back-btn" onclick="openCreatorProfile(${cr.id})">←</div>
+    <div class="chat-ava" style="background:${cr.bg}">${cr.emoji}</div>
+    <div style="flex:1">
+      <div class="chat-hd-name">AI ${cr.name}</div>
+      <div class="chat-hd-sub">🔒 E2E encrypted · AI persona · 24/7</div>
+    </div>
+    <div class="wallet-pill" style="font-size:11px">🪙 <span id="chat-cred-hd">${chatCredits}</span></div>`;
+  renderChatMsgs();
   showScreen('s-chat');
 }
 
-function renderMsgs(){
+function renderChatMsgs(){
   const el=document.getElementById('chat-msgs');
   el.innerHTML=chatMsgs.map(m=>{
-    if(m.auto)return`<div class="auto-reply-bubble"><div class="auto-reply-label">⚙ Auto-reply</div>${m.text}</div>`;
-    return`<div class="bubble ${m.role}">${m.role==='ai'?`<div class="bubble-name">${currentCreator.name} AI</div>`:''}${m.text}</div>`;
+    if(m.auto)return`<div class="auto-reply"><div class="auto-reply-lbl">⚙ Auto-reply</div>${m.text}</div>`;
+    return`<div class="bubble ${m.role==='user'?'user-b':'ai-b'}">${m.role==='ai'?`<div class="bubble-sender">${currentCreator.name} AI</div>`:''}${m.text}</div>`;
   }).join('');
   el.scrollTop=el.scrollHeight;
 }
 
-async function sendMsg(){
-  const inp=document.getElementById('chat-input');
+async function sendChatMsg(){
+  const inp=document.getElementById('chat-inp');
   const txt=inp.value.trim();
   if(!txt||!currentCreator)return;
-  if(chatCredits<=0){chatMsgs.push({role:'ai',text:'You are out of credits! Top up to continue chatting.'});renderMsgs();return;}
+  if(chatCredits<=0){chatMsgs.push({role:'ai',text:'You are out of credits! Top up to continue.'});renderChatMsgs();return;}
   inp.value='';
   chatMsgs.push({role:'user',text:txt});
   chatCredits=Math.max(0,chatCredits-currentCreator.aiCredits);
-  document.querySelectorAll('#chat-cred').forEach(el=>el.textContent=chatCredits);
-  renderMsgs();
-  const typingId='typing_'+Date.now();
-  const el=document.getElementById('chat-msgs');
-  const t=document.createElement('div');t.className='typing-row';t.id=typingId;
+  document.getElementById('chat-cred-display').textContent=chatCredits;
+  const hdCred=document.getElementById('chat-cred-hd');
+  if(hdCred)hdCred.textContent=chatCredits;
+  renderChatMsgs();
+  const msgs=document.getElementById('chat-msgs');
+  const t=document.createElement('div');
+  t.className='typing';t.id='typing-ind';
   t.innerHTML='<div class="tdot"></div><div class="tdot"></div><div class="tdot"></div>';
-  el.appendChild(t);el.scrollTop=el.scrollHeight;
+  msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
   try{
     const hist=chatMsgs.slice(-8).filter(m=>!m.auto).map(m=>({role:m.role==='user'?'user':'assistant',content:m.text}));
-    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:`You are an AI persona of ${currentCreator.name} (${currentCreator.handle}). ${currentCreator.persona} Keep responses to 2-3 sentences. Never break character. This is a private encrypted fan conversation.`,messages:hist})});
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',max_tokens:1000,
+      system:`You are an AI persona of ${currentCreator.name} (${currentCreator.handle}). ${currentCreator.persona} Keep responses to 2-3 sentences. Stay in character always. Never say you are an AI model — you are their digital persona. This is a private encrypted fan conversation.`,
+      messages:hist
+    })});
     const d=await r.json();
-    document.getElementById(typingId)?.remove();
-    chatMsgs.push({role:'ai',text:d.content?.[0]?.text||'Hmm, let me think about that...'});
+    document.getElementById('typing-ind')?.remove();
+    chatMsgs.push({role:'ai',text:d.content?.[0]?.text||'Give me a moment...'});
   }catch{
-    document.getElementById(typingId)?.remove();
+    document.getElementById('typing-ind')?.remove();
     chatMsgs.push({role:'ai',text:'Having a moment — try again in a sec!'});
   }
-  renderMsgs();
+  renderChatMsgs();
 }
 
-function selectRate(el){
-  document.querySelectorAll('#s-onboard .tier-card').forEach(c=>c.classList.remove('basic','active'));
-  el.classList.add('basic','active');
+/* ---- BOOKING ---- */
+function openBooking(cid){
+  const cr=creators.find(c=>c.id===cid);
+  currentCreator=cr;
+  const slots=['10:00 AM','10:30 AM','11:00 AM','2:00 PM','3:30 PM','4:00 PM','5:00 PM','6:30 PM','7:00 PM'];
+  const bookedIdx=[1,3,6];
+  document.getElementById('booking-body').innerHTML=`
+    <div style="padding:20px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+        <button onclick="openCreatorProfile(${cr.id})" style="border:1px solid var(--border2);background:var(--bg2);border-radius:var(--btn-r);padding:7px 13px;font-size:13px;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600">← Back</button>
+        <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:17px">Book a Real Call</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;background:var(--bg2);border-radius:var(--card-r);padding:14px;margin-bottom:20px">
+        <div style="width:48px;height:48px;border-radius:50%;background:${cr.bg};display:flex;align-items:center;justify-content:center;font-size:22px">${cr.emoji}</div>
+        <div><div style="font-family:'Outfit',sans-serif;font-weight:700">${cr.name}</div><div style="font-size:12px;color:var(--grey)">Real 1-on-1 · ${cr.callRate} · The actual person</div></div>
+      </div>
+      <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;margin-bottom:12px">Available slots today</div>
+      <div class="slot-grid">
+        ${slots.map((s,i)=>`<div class="slot ${bookedIdx.includes(i)?'booked':''}" onclick="if(!this.classList.contains('booked'))selectSlot(this,'${s}',${cr.id})">${s}</div>`).join('')}
+      </div>
+      <div style="margin-top:16px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:12px 14px;font-size:12px;color:#166534;display:flex;align-items:center;gap:8px">
+        🔒 Your call is end-to-end encrypted. Zuno cannot access the audio or video.
+      </div>
+    </div>`;
+  showScreen('s-booking');
 }
 
-document.querySelectorAll('.feed-filter').forEach(b=>{
-  b.addEventListener('click',function(){document.querySelectorAll('.feed-filter').forEach(x=>x.classList.remove('active'));this.classList.add('active')});
+function selectSlot(el,slot,cid){
+  document.querySelectorAll('.slot').forEach(s=>s.classList.remove('selected'));
+  el.classList.add('selected');
+  setTimeout(()=>startCall(cid),700);
+}
+
+/* ---- CALL ---- */
+function startCall(cid){
+  if(callInterval)clearInterval(callInterval);
+  const cr=creators.find(c=>c.id===cid);
+  currentCreator=cr;
+  callSecs=0;
+  const rateNum=parseInt(cr.callRate.replace(/[^0-9]/g,''));
+  let balance=500;
+  document.getElementById('call-body').innerHTML=`
+    <div style="text-align:center;padding-top:20px">
+      <div style="font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:24px">Live · ${cr.callRate}</div>
+      <div class="call-ava-lg">${cr.emoji}</div>
+      <div class="call-name">${cr.name}</div>
+      <div class="call-status">Real person · ${cr.handle}</div>
+      <div class="call-timer-badge"><div class="call-tdot"></div><div class="call-timer-text" id="ctimer">0:00</div></div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:12px">Call in progress</div>
+      <div class="call-balance">
+        <div class="call-bal-lbl">Balance remaining</div>
+        <div class="call-bal-val" id="cbalance">₹500</div>
+      </div>
+    </div>
+    <div class="call-controls">
+      <div class="call-ctrl">🔇</div>
+      <div class="call-ctrl call-end" onclick="endCall(${cid},${rateNum})">📵</div>
+      <div class="call-ctrl">📷</div>
+    </div>`;
+  showScreen('s-call');
+  callInterval=setInterval(()=>{
+    callSecs++;
+    const m=Math.floor(callSecs/60),s=callSecs%60;
+    const tel=document.getElementById('ctimer');
+    if(tel)tel.textContent=`${m}:${s<10?'0'+s:s}`;
+    balance=Math.max(0,500-(callSecs/60)*rateNum);
+    const bel=document.getElementById('cbalance');
+    if(bel)bel.textContent='₹'+balance.toFixed(0);
+    if(balance<=0)endCall(cid,rateNum);
+  },1000);
+}
+
+function endCall(cid,rate){
+  clearInterval(callInterval);callInterval=null;
+  const cr=creators.find(c=>c.id===cid);
+  const m=Math.floor(callSecs/60),s=callSecs%60;
+  const cost=(callSecs/60)*rate;
+  const fee=cost*0.15;
+  document.getElementById('inv-creator').textContent=cr.name;
+  document.getElementById('inv-dur').textContent=`${m}m ${s}s`;
+  document.getElementById('inv-rate').textContent=cr.callRate;
+  document.getElementById('inv-cost').textContent='₹'+cost.toFixed(2);
+  document.getElementById('inv-fee').textContent='₹'+fee.toFixed(2);
+  document.getElementById('inv-total').textContent='₹'+(cost+fee).toFixed(2);
+  showScreen('s-creator-profile');
+  openCreatorProfile(cid);
+  setTimeout(()=>document.getElementById('invoice-modal').classList.add('active'),300);
+}
+
+function closeInvoice(){
+  document.getElementById('invoice-modal').classList.remove('active');
+}
+
+/* ---- CREATOR SETUP PICKERS ---- */
+function pickSubTier(el,val){
+  document.querySelectorAll('#sub-tier-picker .tier-card').forEach(c=>{c.classList.remove('prem-t');c.classList.add('basic-t')});
+  el.classList.remove('basic-t');el.classList.add('prem-t');
+  selectedSubTier=val;
+}
+function pickCallRate(el,val){
+  document.querySelectorAll('#call-rate-picker .tier-card').forEach(c=>{c.classList.remove('prem-t');c.classList.add('basic-t')});
+  el.classList.remove('basic-t');el.classList.add('prem-t');
+  selectedCallRate=val;
+}
+function launchCreatorProfile(){
+  const name=document.getElementById('ob-name').value||'Your Creator Profile';
+  showScreen('s-dash');
+}
+
+/* ---- REFRESH ALL ---- */
+function refreshAll(){
+  buildTrending();buildBubbles();buildFeed();buildExplore();buildMySubs();
+}
+
+/* ---- CHIPS ---- */
+document.querySelectorAll('#home-chips .chip').forEach(b=>{
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#home-chips .chip').forEach(c=>c.classList.remove('active'));
+    this.classList.add('active');
+  });
 });
 
-buildBubbles();buildFeed();buildDiscover();
+/* ---- INIT ---- */
+refreshAll();
 </script>
 </body>
 </html>
