@@ -34,33 +34,96 @@
 }
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;max-width:430px;margin:0 auto;position:relative}
 
-/* SCREENS */
-.screen{display:none;flex-direction:column;min-height:100vh;animation:fi 0.22s ease}
-.screen.active{display:flex}
-@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── APP SHELL ── */
+html,body{height:100%;width:100%;overflow:hidden;}
+#app{
+  position:fixed;inset:0;
+  max-width:430px;margin:0 auto;
+  background:var(--bg);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+
+/* ── SCREENS: absolute layers ── */
+.screen{
+  position:absolute;inset:0;bottom:58px;
+  display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;
+  transform:translateY(6px);
+  transition:opacity 0.2s ease,transform 0.2s ease;
+  background:var(--bg);
+  overflow:hidden;
+  z-index:1;
+}
+.screen.active{
+  opacity:1;pointer-events:all;
+  transform:translateY(0);
+  z-index:10;
+}
+
+/* ── SCROLL AREA inside screens ── */
+.scroll{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  /* no bottom padding needed — screen ends above bnav */
+}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ── BOTTOM NAV: fixed to app shell ── */
+.bnav{
+  position:absolute;bottom:0;left:0;right:0;
+  height:58px;
+  background:var(--bg);
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;
+  padding:0 0 6px;
+  z-index:100;
+  flex-shrink:0;
+}
+.bnav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;
+  cursor:pointer;color:var(--text3);transition:var(--trans);
+  height:100%;padding-top:6px;
+}
+.bnav-item.active{color:var(--purple)}
+.bnav-icon{font-size:19px;line-height:1}
+.bnav-lbl{font-size:9px;font-weight:700;font-family:'Outfit',sans-serif;text-transform:uppercase;letter-spacing:0.3px}
+
+/* Create button — smaller, properly centred */
+
+
+.bnav-create-lbl{
+  font-size:9px;font-weight:700;font-family:'Outfit',sans-serif;
+  text-transform:uppercase;letter-spacing:0.3px;
+  color:var(--text3);margin-top:1px;
+}
+to{opacity:1;transform:translateY(0)}}
 
 /* TOPBAR */
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg);position:sticky;top:0;z-index:90;border-bottom:1px solid var(--border)}
+.topbar{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg);z-index:20;border-bottom:1px solid var(--border)}
 .zuno{font-family:'Outfit',sans-serif;font-weight:800;font-size:22px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.5px}
 .topbar-right{display:flex;align-items:center;gap:8px}
 .icon-btn{width:34px;height:34px;border-radius:50%;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;flex-shrink:0}
-.search-bar{flex:1;margin:0 8px;background:var(--bg2);border:1px solid var(--border);border-radius:22px;padding:8px 14px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;color:var(--text);min-width:0}
+.search-bar{flex:1;margin:0 8px;background:var(--bg3);border:1px solid var(--border);border-radius:22px;padding:8px 14px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;color:var(--text);min-width:0}
 .search-bar::placeholder{color:var(--grey)}
 .wallet-pill{display:flex;align-items:center;gap:5px;background:var(--purple-light);border-radius:20px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--purple);font-family:'Outfit',sans-serif;white-space:nowrap}
 
 /* BOTTOM NAV */
-.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--bg);border-top:1px solid var(--border);display:flex;padding:8px 0 14px;z-index:90}
+
 .bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--grey)}
 .bnav-item.active{color:var(--charcoal)}
 .bnav-icon{font-size:20px;line-height:1}
 .bnav-label{font-size:9px;font-weight:600;font-family:'Outfit',sans-serif;text-transform:uppercase;letter-spacing:0.3px}
-.bnav-create{width:44px;height:44px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:20px;margin-top:-8px;box-shadow:0 4px 14px rgba(106,13,173,0.3)}
+
 
 /* SCROLL */
-.scroll{flex:1;overflow-y:auto;padding-bottom:72px}
+.scroll{flex:1;overflow-y:auto;padding-bottom:16px}
 
 /* CHIPS */
-.chips{display:flex;gap:7px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;position:sticky;top:57px;background:var(--bg);z-index:80;border-bottom:1px solid var(--border)}
+.chips{display:flex;gap:7px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;flex-shrink:0;background:var(--bg);z-index:20;border-bottom:1px solid var(--border)}
 .chips::-webkit-scrollbar{display:none}
 .chip{padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;font-family:'Outfit',sans-serif;cursor:pointer;white-space:nowrap;border:1.5px solid var(--border);background:var(--bg);color:var(--grey);transition:all 0.18s;flex-shrink:0}
 .chip.active{background:#1A1A1A;border-color:var(--text);color:#fff}
@@ -287,6 +350,18 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
 
 /* MY PROFILE */
 .my-avatar{width:64px;height:64px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:22px}
+
+/* ── NAV CREATE BUTTON ── */
+.bnav-create-wrap{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;cursor:pointer;height:100%;
+}
+.bnav-create{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,#7C3AED,#EC4899);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 10px rgba(124,58,237,0.35);
+}
 </style>
 </head>
 <body>
@@ -330,10 +405,11 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
 <!-- ======================================================== -->
 <!-- SCREEN: HOME -->
 <!-- ======================================================== -->
+<div id="app" style="position:fixed;inset:0;max-width:430px;margin:0 auto;overflow:hidden;">
 <div id="s-home" class="screen active">
   <div class="topbar">
     <span class="zuno">zuno</span>
-    <button id="theme-btn" onclick="toggleTheme()" style="background:none;border:none;font-size:18px;cursor:pointer;padding:4px;line-height:1;flex-shrink:0" title="Toggle theme">🌙</button>
+    <button id="theme-btn" onclick="toggleTheme()" style="background:none;border:none;font-size:18px;cursor:pointer;padding:4px;line-height:1;flex-shrink:0;width:34px;height:34px;display:flex;align-items:center;justify-content:center;" title="Toggle theme"><span class="theme-btn-icon">🌙</span></button>
     <input class="search-bar" placeholder="Search creators, topics..."/>
     <div class="topbar-right">
       <div class="icon-btn">🔔</div>
@@ -363,7 +439,7 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
   <div class="bnav">
     <div class="bnav-item active"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
     <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
-    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create"><svg width="16" height="16" viewBox="0 0 36 36" fill="none"><path d="M8 8.5H26.5L9.5 27.5H28" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8.5" r="2.5" fill="white"/><circle cx="28" cy="27.5" r="2.5" fill="white"/></svg></div><div class="bnav-label" >Create</div></div>
     <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
     <div class="bnav-item" onclick="showScreen('s-me')"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
   </div>
@@ -374,11 +450,11 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
 <!-- ======================================================== -->
 <div id="s-viewer" class="screen">
   <div id="viewer-video-area"></div>
-  <div class="viewer-body" id="viewer-body"></div>
+  <div class="viewer-body" id="viewer-body" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 16px;"></div>
   <div class="bnav">
     <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
     <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
-    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create"><svg width="16" height="16" viewBox="0 0 36 36" fill="none"><path d="M8 8.5H26.5L9.5 27.5H28" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8.5" r="2.5" fill="white"/><circle cx="28" cy="27.5" r="2.5" fill="white"/></svg></div><div class="bnav-label" >Create</div></div>
     <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
     <div class="bnav-item" onclick="showScreen('s-me')"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
   </div>
@@ -388,11 +464,11 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
 <!-- SCREEN: CREATOR PROFILE -->
 <!-- ======================================================== -->
 <div id="s-creator-profile" class="screen">
-  <div class="scroll" id="creator-profile-body" style="padding-bottom:72px"></div>
+  <div class="scroll" id="creator-profile-body" style="padding-bottom:16px"></div>
   <div class="bnav">
     <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
     <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
-    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create"><svg width="16" height="16" viewBox="0 0 36 36" fill="none"><path d="M8 8.5H26.5L9.5 27.5H28" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8.5" r="2.5" fill="white"/><circle cx="28" cy="27.5" r="2.5" fill="white"/></svg></div><div class="bnav-label" >Create</div></div>
     <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
     <div class="bnav-item" onclick="showScreen('s-me')"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
   </div>
@@ -415,7 +491,7 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
   <div class="bnav">
     <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
     <div class="bnav-item active"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
-    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create"><svg width="16" height="16" viewBox="0 0 36 36" fill="none"><path d="M8 8.5H26.5L9.5 27.5H28" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8.5" r="2.5" fill="white"/><circle cx="28" cy="27.5" r="2.5" fill="white"/></svg></div><div class="bnav-label" >Create</div></div>
     <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
     <div class="bnav-item" onclick="showScreen('s-me')"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
   </div>
@@ -424,14 +500,14 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
 <!-- ======================================================== -->
 <!-- SCREEN: AI CHAT -->
 <!-- ======================================================== -->
-<div id="s-chat" class="screen" style="height:100vh">
+<div id="s-chat" class="screen" style="display:flex;flex-direction:column;">
   <div class="chat-hd" id="chat-hd"></div>
-  <div class="credits-bar">
+  <div class="credits-bar" style="flex-shrink:0;">
     <span class="credits-left">🪙 <span id="chat-cred-display">240</span> credits</span>
     <span class="credits-rate" id="chat-rate-lbl">2 credits/msg</span>
   </div>
-  <div class="chat-msgs" id="chat-msgs"></div>
-  <div class="chat-input-row">
+  <div class="chat-msgs" id="chat-msgs" style="flex:1;min-height:0;overflow-y:auto;padding:14px 16px;"></div>
+  <div class="chat-input-row" style="flex-shrink:0;">
     <input class="chat-inp" id="chat-inp" placeholder="Message the AI persona..." onkeydown="if(event.key==='Enter')sendChatMsg()"/>
     <button class="send-btn" onclick="sendChatMsg()">➤</button>
   </div>
@@ -440,7 +516,7 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
 <!-- ======================================================== -->
 <!-- SCREEN: CALL -->
 <!-- ======================================================== -->
-<div id="s-call" class="screen">
+<div id="s-call" class="screen" style="overflow:hidden;">
   <div class="call-wrap" id="call-body"></div>
 </div>
 
@@ -448,11 +524,11 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
 <!-- SCREEN: BOOKING -->
 <!-- ======================================================== -->
 <div id="s-booking" class="screen">
-  <div class="scroll" id="booking-body" style="padding-bottom:72px"></div>
+  <div class="scroll" id="booking-body" style="padding-bottom:16px"></div>
   <div class="bnav">
     <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
     <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
-    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create"><svg width="16" height="16" viewBox="0 0 36 36" fill="none"><path d="M8 8.5H26.5L9.5 27.5H28" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8.5" r="2.5" fill="white"/><circle cx="28" cy="27.5" r="2.5" fill="white"/></svg></div><div class="bnav-label" >Create</div></div>
     <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
     <div class="bnav-item"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
   </div>
@@ -463,7 +539,7 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
 <!-- ======================================================== -->
 <div id="s-me" class="screen">
   <div class="topbar"><span class="zuno">zuno</span><span style="font-size:13px;color:var(--grey);cursor:pointer" onclick="showScreen('s-home')">← Back</span></div>
-  <div class="scroll" style="padding:20px">
+  <div class="scroll" style="padding:20px 20px 16px;">
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
       <div class="my-avatar">SV</div>
       <div>
@@ -487,7 +563,7 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
   <div class="bnav">
     <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
     <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
-    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item" onclick="showScreen('s-create-entry')"><div class="bnav-create"><svg width="16" height="16" viewBox="0 0 36 36" fill="none"><path d="M8 8.5H26.5L9.5 27.5H28" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8.5" r="2.5" fill="white"/><circle cx="28" cy="27.5" r="2.5" fill="white"/></svg></div><div class="bnav-label" >Create</div></div>
     <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
     <div class="bnav-item active"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
   </div>
@@ -498,7 +574,7 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
 <!-- ======================================================== -->
 <div id="s-create-entry" class="screen">
   <div class="topbar"><span class="zuno">zuno</span><span style="font-size:13px;color:var(--grey);cursor:pointer" onclick="showScreen('s-home')">← Back</span></div>
-  <div class="scroll" style="padding:20px">
+  <div class="scroll" style="padding:20px 20px 16px;">
     <div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:24px;margin-bottom:6px">Start Creating</div>
     <div style="font-size:13px;color:var(--grey);margin-bottom:22px;line-height:1.5">Share content, build your audience, and earn — from subscriptions, AI chat, and live calls with fans.</div>
     <div style="background:var(--grad);border-radius:16px;padding:20px;color:#fff;margin-bottom:16px">
@@ -515,7 +591,7 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
   <div class="bnav">
     <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
     <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
-    <div class="bnav-item active"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item active"><div class="bnav-create"><svg width="16" height="16" viewBox="0 0 36 36" fill="none"><path d="M8 8.5H26.5L9.5 27.5H28" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8.5" r="2.5" fill="white"/><circle cx="28" cy="27.5" r="2.5" fill="white"/></svg></div><div class="bnav-label" >Create</div></div>
     <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
     <div class="bnav-item" onclick="showScreen('s-me')"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
   </div>
@@ -526,7 +602,7 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
 <!-- ======================================================== -->
 <div id="s-creator-setup" class="screen">
   <div class="topbar"><span class="zuno">zuno</span><span style="font-size:13px;color:var(--grey);cursor:pointer" onclick="showScreen('s-create-entry')">← Back</span></div>
-  <div class="scroll" style="padding:20px">
+  <div class="scroll" style="padding:20px 20px 16px;">
     <div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:22px;margin-bottom:6px">Creator Profile</div>
     <div style="font-size:13px;color:var(--grey);margin-bottom:20px;line-height:1.5">Fill in once. Your AI persona is always available for fans — they can also book real time with you.</div>
     <div style="background:var(--purple-light);border:1.5px solid #D4B8F0;border-radius:var(--card-r);padding:14px;margin-bottom:20px">
@@ -604,7 +680,7 @@ textarea.form-input{resize:none;min-height:80px;line-height:1.5}
   <div class="bnav">
     <div class="bnav-item" onclick="showScreen('s-home')"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
     <div class="bnav-item" onclick="showScreen('s-explore')"><div class="bnav-icon">🔍</div><div class="bnav-label">Explore</div></div>
-    <div class="bnav-item active"><div class="bnav-create">✦</div><div class="bnav-label" style="margin-top:4px">Create</div></div>
+    <div class="bnav-item active"><div class="bnav-create"><svg width="16" height="16" viewBox="0 0 36 36" fill="none"><path d="M8 8.5H26.5L9.5 27.5H28" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8.5" r="2.5" fill="white"/><circle cx="28" cy="27.5" r="2.5" fill="white"/></svg></div><div class="bnav-label" >Create</div></div>
     <div class="bnav-item"><div class="bnav-icon">📁</div><div class="bnav-label">Library</div></div>
     <div class="bnav-item" onclick="showScreen('s-me')"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
   </div>
@@ -675,9 +751,12 @@ let selectedCallRate='₹25/min';
 
 /* ---- NAVIGATION ---- */
 function showScreen(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0,0);
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById(id);
+  if(!el){console.error('Screen not found:',id);return;}
+  el.classList.add('active');
+  var sc=el.querySelector('.scroll');
+  if(sc)sc.scrollTop=0;
 }
 
 /* ---- FILTER CHIP ---- */
@@ -1115,6 +1194,24 @@ document.querySelectorAll('#home-chips .chip').forEach(b=>{
 
 /* ---- INIT ---- */
 refreshAll();
+
+/* ── THEME TOGGLE ── */
+function toggleTheme(){
+  var cur = document.documentElement.getAttribute('data-theme');
+  var next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  document.querySelectorAll('.theme-btn-icon').forEach(function(b){ b.textContent = next==='dark'?'🌙':'☀️'; });
+  try{ localStorage.setItem('zuno-theme', next); }catch(e){}
+}
+(function(){
+  try{
+    var saved = localStorage.getItem('zuno-theme');
+    if(saved){ document.documentElement.setAttribute('data-theme', saved); }
+  }catch(e){}
+})();
+
 </script>
+
+</div>
 </body>
 </html>
